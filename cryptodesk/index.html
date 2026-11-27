@@ -122,7 +122,7 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 <header class="top">
   <div>
     <h1>Strategy Research Desk</h1>
-    <div class="sub">Built 2026-11-27 03:24 UTC &middot; the lab computes every number; models only plan and explain</div>
+    <div class="sub">Built 2026-11-27 03:37 UTC &middot; the lab computes every number; models only plan and explain</div>
   </div>
   <div class="statusbar">
     <span class="pill" id="conn" title="Binance USD-M public market data, read-only"><i class="dot" id="conn-dot"></i><span id="conn-text">prices need JS</span></span>
@@ -132,23 +132,35 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 </header>
 
 <section class="kpis" aria-label="Summary">
-  <div class="kpi"><span>Ideas</span><b>3</b><small>36 tested across 3 nights</small></div>
+  <div class="kpi"><span>Ideas</span><b>10</b><small>46 tested across 3 nights</small></div>
   <div class="kpi k-pass"><span>Passed all 4 gates</span><b>0</b><small>0% all-time pass rate</small></div>
-  <div class="kpi k-fail"><span>Failed</span><b>1</b><small>1 rejected before testing</small></div>
-  <div class="kpi k-held"><span>Quick / held</span><b>0 / 1</b><small>not verdicts</small></div>
+  <div class="kpi k-fail"><span>Failed</span><b>10</b><small>0 rejected before testing</small></div>
+  
   <div class="kpi k-acc"><span>Paper accounts</span><b>0</b><small>0 active</small></div>
   <div class="kpi"><span>Tokens (logged nights)</span><b class="mono">0.5M</b><small>$4.42 API-equivalent</small></div>
 </section>
 
 <div class="card notice"><b>Read this first.</b> Backtests charge a flat fee + slippage per side. Funding payments, order-book depth and intrabar liquidation are <b>not</b> modeled. Gates score with position &times; next-bar log return; reported P&amp;L compounds simple returns. Passing all four gates earns a strategy a <b>paper</b> account, nothing more.</div>
 
-<h2>Morning brief</h2><div class="card brief"><h4>Hi</h4><ul><li><b>a</b></li></ul></div>
+<h2>Morning brief</h2><div class="card brief"><h4>Survivors</h4><p>None tonight. All 10 strategies tested failed.</p><h4>Rejections</h4><ul><li><b>BTC daily trend diffusion</b> (BTCUSDT 1d): the only one to pass Gate 1. It failed Gate 2 with p = 0.030, above the 0.01 cutoff. Random noise produces a similar &quot;edge&quot; too often. Profit factor was 1.25 on 65 trades.</li><li><b>ETH options hedge feedback</b> (ETHUSDT 4h): failed Gate 1 by a hair. Plateau profit factor was 1.0985 against a 1.1 minimum. The return was +429% with a -47% drawdown. The raw profit factor was only 1.098, so the gains probably come from ETH&#x27;s big trends rather than a per-trade edge.</li><li><b>ETH downtrend relief-rally short</b>: failed Gate 1 with only 2 trades (minimum 30). Its 3.78 profit factor means nothing on that sample.</li><li><b>ETH US-session flow bias</b>: failed Gate 1. Fees and slippage were about 409%, and the account lost 99.4%.</li><li><b>Other Gate 1 failures</b> (plateau profit factor below 1.1): ETH collateral liquidation cascade, BCH miners funding fixed bills, BCH liquidation overshoot fade, BTC staggered risk cuts, DOGE retail blow-off fade (-100%), DOT delayed unstaking sales. Most were short-only strategies that lost money.</li></ul><h4>Paper accounts</h4><p>No paper accounts exist, so there is nothing to report on performance. The risk officer had no positions or P&amp;L to assess and flagged nothing. Limits remain 1x leverage, 3% daily loss, 15% max drawdown and 3 positions. Live trading is disabled.</p><h4>One decision for you</h4><p>Should we re-test BTC daily trend diffusion with more data or a different noise test, or drop it? It is the only idea that cleared Gate 1, with a broad plateau. But p = 0.030 means luck is still plausible. Re-testing could find a real edge. It also risks tuning the test until the strategy passes, and the 0.01 cutoff exists to prevent that. I&#x27;d keep the cutoff fixed and only add new, unseen data.</p></div>
 
 <h2>Live market <span class="muted" style="text-transform:none;letter-spacing:0">&middot; Binance USD-M futures, public data</span></h2>
 
 <div class="tickers" id="tickers">
 
+  <div class="tick" data-sym="BCHUSDT"><div class="sym">BCH<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
   <div class="tick" data-sym="BTCUSDT"><div class="sym">BTC<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="DOGEUSDT"><div class="sym">DOGE<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="DOTUSDT"><div class="sym">DOT<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="ETHUSDT"><div class="sym">ETH<em>tested tonight</em></div>
     <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
 
 </div>
@@ -162,23 +174,23 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 
 <h2>Research funnel</h2>
 <div class="grid">
-  <div class="card"><h3>Where ideas die</h3><p class="cap">Ideas in this report, surviving each gate in turn.</p><div class="funnel" role="img" aria-label="research funnel"><div class="frow"><span class="fname">Ideas proposed</span><span class="ftrack"><span class="fbar s0" style="width:100.0%"></span></span><span class="fnum">3</span><span class="fpct"></span></div><div class="frow"><span class="fname">Tested</span><span class="ftrack"><span class="fbar s1" style="width:66.7%"></span></span><span class="fnum">2</span><span class="fpct">67% of prev</span></div><div class="frow"><span class="fname">Gate 1 in-sample</span><span class="ftrack"><span class="fbar s2" style="width:66.7%"></span></span><span class="fnum">2</span><span class="fpct">100% of prev</span></div><div class="frow"><span class="fname">Gate 2 permutation</span><span class="ftrack"><span class="fbar s3" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct">0% of prev</span></div><div class="frow"><span class="fname">Gate 3 walk-forward</span><span class="ftrack"><span class="fbar s4" style="width:66.7%"></span></span><span class="fnum">2</span><span class="fpct"></span></div><div class="frow"><span class="fname">Gate 4 WF permutation</span><span class="ftrack"><span class="fbar s5" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct">0% of prev</span></div><div class="frow"><span class="fname">Paper account</span><span class="ftrack"><span class="fbar s6 last" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div></div></div>
+  <div class="card"><h3>Where ideas die</h3><p class="cap">Ideas in this report, surviving each gate in turn.</p><div class="funnel" role="img" aria-label="research funnel"><div class="frow"><span class="fname">Ideas proposed</span><span class="ftrack"><span class="fbar s0" style="width:100.0%"></span></span><span class="fnum">10</span><span class="fpct"></span></div><div class="frow"><span class="fname">Tested</span><span class="ftrack"><span class="fbar s1" style="width:100.0%"></span></span><span class="fnum">10</span><span class="fpct">100% of prev</span></div><div class="frow"><span class="fname">Gate 1 in-sample</span><span class="ftrack"><span class="fbar s2" style="width:10.0%"></span></span><span class="fnum">1</span><span class="fpct">10% of prev</span></div><div class="frow"><span class="fname">Gate 2 permutation</span><span class="ftrack"><span class="fbar s3" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct">0% of prev</span></div><div class="frow"><span class="fname">Gate 3 walk-forward</span><span class="ftrack"><span class="fbar s4" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div><div class="frow"><span class="fname">Gate 4 WF permutation</span><span class="ftrack"><span class="fbar s5" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div><div class="frow"><span class="fname">Paper account</span><span class="ftrack"><span class="fbar s6 last" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div></div></div>
   <div class="card"><h3>Gate by gate</h3><p class="cap">How many ideas reached each gate and what share passed.</p>
     <div class="scroll"><table class="plain"><tr><th>Gate</th><th>Reached</th><th>Passed</th><th>Pass rate</th></tr>
     
     
-    <tr><td>1 In-sample</td><td class="mono">2</td><td class="mono">2</td><td class="mono">100%</td></tr>
+    <tr><td>1 In-sample</td><td class="mono">10</td><td class="mono">1</td><td class="mono">10%</td></tr>
     
     
-    <tr><td>2 Permutation</td><td class="mono">2</td><td class="mono">0</td><td class="mono">0%</td></tr>
+    <tr><td>2 Permutation</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0%</td></tr>
     
     
-    <tr><td>3 Walk-forward</td><td class="mono">2</td><td class="mono">2</td><td class="mono">100%</td></tr>
+    <tr><td>3 Walk-forward</td><td class="mono">0</td><td class="mono">0</td><td class="mono">-</td></tr>
     
     
     <tr><td>4 WF permutation</td><td class="mono">0</td><td class="mono">0</td><td class="mono">-</td></tr>
     </table></div>
-    <p class="cap" style="margin-top:10px">Median gate-2 p-value tonight: <b class="mono">0.200</b> (a flat spread near 0.5 is what random strategies look like).</p>
+    <p class="cap" style="margin-top:10px">Median gate-2 p-value tonight: <b class="mono">0.030</b> (a flat spread near 0.5 is what random strategies look like).</p>
   </div>
 </div>
 
@@ -190,7 +202,7 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
     <tr><td><b>research lead</b><div class="muted small">claude_cli</div></td>
       <td><span class="src src-research_lead">Opus 5.5</span></td><td class="mono">high</td><td class="small">Sets the night&#39;s agenda: symbols, interval, number of ideas, focus.</td></tr><tr><td><b>idea generator</b><div class="muted small">claude_cli</div></td>
       <td><span class="src src-idea_generator">Opus 5.5</span></td><td class="mono">high</td><td class="small">Proposes ideas with an edge and who loses on the other side.</td></tr><tr><td><b>idea generator 2</b><div class="muted small">codex_cli</div></td>
-      <td><span class="src src-idea_generator_2">Astra 6.2</span></td><td class="mono">high</td><td class="small">Independent second idea source on a different model; merged with the first.</td></tr><tr><td><b>sweep planner</b><div class="muted small">claude_cli</div></td>
+      <td><span class="src src-idea_generator_2">Astra 6.2</span></td><td class="mono">xhigh</td><td class="small">Independent second idea source on a different model; merged with the first.</td></tr><tr><td><b>sweep planner</b><div class="muted small">claude_cli</div></td>
       <td><span class="src src-sweep_planner">Sonnet 5.5</span></td><td class="mono">medium</td><td class="small">Turns each idea into a template and parameter grid.</td></tr><tr><td><b>validator</b><div class="muted small">claude_cli</div></td>
       <td><span class="src src-validator">Opus 5.5</span></td><td class="mono">high</td><td class="small">Explains every verdict; may veto a pass, never promote a fail.</td></tr><tr><td><b>risk officer</b><div class="muted small">claude_cli</div></td>
       <td><span class="src src-risk_officer">Sonnet 5.5</span></td><td class="mono">medium</td><td class="small">Reviews paper accounts; may halt, never resume.</td></tr><tr><td><b>brief writer</b><div class="muted small">claude_cli</div></td>
@@ -198,10 +210,10 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
     </table></div></div>
   <div class="card"><h3>Idea sources: who finds edges?</h3><p class="cap">Every fully tested idea since logging began, by the agent that proposed it. The point of two generators is to see which model's ideas survive the gates, not which proposes more.</p>
     <div class="scroll"><table class="plain"><tr><th>Source</th><th>Ideas</th><th>Blocked</th><th>Passed G1</th><th>G2</th><th>G3</th><th>G4</th><th>Best p2</th></tr>
-    <tr><td><span class="src src-idea_generator">Opus 5.5</span></td><td class="mono">33</td><td class="mono">0</td>
-      <td class="mono">10 <span class="muted small">30%</span></td><td class="mono">3 <span class="muted small">9%</span></td><td class="mono">0 <span class="muted small">0%</span></td><td class="mono">0 <span class="muted small">0%</span></td>
-      <td class="mono">0.001</td></tr><tr><td><span class="src src-idea_generator_2">Astra 6.2</span></td><td class="mono">3</td><td class="mono">0</td>
-      <td class="mono">1 <span class="muted small">33%</span></td><td class="mono">1 <span class="muted small">33%</span></td><td class="mono">0 <span class="muted small">0%</span></td><td class="mono">0 <span class="muted small">0%</span></td>
+    <tr><td><span class="src src-idea_generator">Opus 5.5</span></td><td class="mono">38</td><td class="mono">0</td>
+      <td class="mono">11 <span class="muted small">29%</span></td><td class="mono">3 <span class="muted small">8%</span></td><td class="mono">0 <span class="muted small">0%</span></td><td class="mono">0 <span class="muted small">0%</span></td>
+      <td class="mono">0.001</td></tr><tr><td><span class="src src-idea_generator_2">Astra 6.2</span></td><td class="mono">8</td><td class="mono">0</td>
+      <td class="mono">1 <span class="muted small">12%</span></td><td class="mono">1 <span class="muted small">12%</span></td><td class="mono">0 <span class="muted small">0%</span></td><td class="mono">0 <span class="muted small">0%</span></td>
       <td class="mono">0.005</td></tr>
     </table></div>
     <p class="cap" style="margin-top:8px">Percentages are of that source's tested ideas. "Blocked" = rejected before testing (retest, dropped, no counterparty, bad spec).</p>
@@ -211,116 +223,328 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 
 <h2>History across nights</h2>
 <div class="grid">
-  <div class="card"><h3>Ideas tested per night</h3><p class="cap">Stacked by verdict; pass rate under each bar.</p><svg viewBox="0 0 520 190" class="chart nights" role="img" aria-label="ideas tested per night"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><text x="24" y="26" class="lbl" text-anchor="end">24</text><text x="24" y="160" class="lbl" text-anchor="end">0</text><rect x="84.7" y="122.5" width="48.0" height="33.5" class="v-FAIL"><title>2026-11-25 FAIL: 6</title></rect><text x="108.7" y="117.5" class="lbl strong" text-anchor="middle">6</text><text x="108.7" y="170" class="lbl" text-anchor="middle">11-25</text><text x="108.7" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="246.0" y="122.5" width="48.0" height="33.5" class="v-FAIL"><title>2026-11-26 FAIL: 6</title></rect><text x="270.0" y="117.5" class="lbl strong" text-anchor="middle">6</text><text x="270.0" y="170" class="lbl" text-anchor="middle">11-26</text><text x="270.0" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="407.3" y="22.0" width="48.0" height="134.0" class="v-FAIL"><title>2026-11-27 FAIL: 24</title></rect><text x="431.3" y="17.0" class="lbl strong" text-anchor="middle">24</text><text x="431.3" y="170" class="lbl" text-anchor="middle">11-27</text><text x="431.3" y="184" class="lbl " text-anchor="middle">0% pass</text></svg>
+  <div class="card"><h3>Ideas tested per night</h3><p class="cap">Stacked by verdict; pass rate under each bar.</p><svg viewBox="0 0 520 190" class="chart nights" role="img" aria-label="ideas tested per night"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><text x="24" y="26" class="lbl" text-anchor="end">34</text><text x="24" y="160" class="lbl" text-anchor="end">0</text><rect x="84.7" y="132.4" width="48.0" height="23.6" class="v-FAIL"><title>2026-11-25 FAIL: 6</title></rect><text x="108.7" y="127.4" class="lbl strong" text-anchor="middle">6</text><text x="108.7" y="170" class="lbl" text-anchor="middle">11-25</text><text x="108.7" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="246.0" y="132.4" width="48.0" height="23.6" class="v-FAIL"><title>2026-11-26 FAIL: 6</title></rect><text x="270.0" y="127.4" class="lbl strong" text-anchor="middle">6</text><text x="270.0" y="170" class="lbl" text-anchor="middle">11-26</text><text x="270.0" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="407.3" y="22.0" width="48.0" height="134.0" class="v-FAIL"><title>2026-11-27 FAIL: 34</title></rect><text x="431.3" y="17.0" class="lbl strong" text-anchor="middle">34</text><text x="431.3" y="170" class="lbl" text-anchor="middle">11-27</text><text x="431.3" y="184" class="lbl " text-anchor="middle">0% pass</text></svg>
     <div class="legend"><span><i class="useg" style="background:var(--pass)"></i>PASS</span><span><i class="useg" style="background:var(--held)"></i>HELD</span><span><i class="useg" style="background:var(--fail)"></i>FAIL</span><span><i class="useg" style="background:var(--bar)"></i>REJECTED</span></div></div>
-  <div class="card"><h3>Gate 2 p-values, all stored tests</h3><p class="cap">36 stored results. Honest noise is flat; a pile in the first bin is the real edge (or overfitting you should distrust).</p><svg viewBox="0 0 520 190" class="chart pdist" role="img" aria-label="p-value distribution"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><rect x="29.0" y="22.0" width="46.4" height="134.0" rx="2" class="bar hit"><title>p 0.0-0.1: 9</title></rect><text x="52.2" y="18.0" class="lbl" text-anchor="middle">9</text><text x="28.0" y="172" class="lbl" text-anchor="middle">0.0</text><rect x="77.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.1-0.2: 0</title></rect><text x="76.4" y="172" class="lbl" text-anchor="middle">0.1</text><rect x="125.8" y="126.2" width="46.4" height="29.8" rx="2" class="bar"><title>p 0.2-0.3: 2</title></rect><text x="149.0" y="122.2" class="lbl" text-anchor="middle">2</text><text x="124.8" y="172" class="lbl" text-anchor="middle">0.2</text><rect x="174.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.3-0.4: 0</title></rect><text x="173.2" y="172" class="lbl" text-anchor="middle">0.3</text><rect x="222.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.4-0.5: 0</title></rect><text x="221.6" y="172" class="lbl" text-anchor="middle">0.4</text><rect x="271.0" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.5-0.6: 0</title></rect><text x="270.0" y="172" class="lbl" text-anchor="middle">0.5</text><rect x="319.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.6-0.7: 0</title></rect><text x="318.4" y="172" class="lbl" text-anchor="middle">0.6</text><rect x="367.8" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.7-0.8: 0</title></rect><text x="366.8" y="172" class="lbl" text-anchor="middle">0.7</text><rect x="416.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.8-0.9: 0</title></rect><text x="415.2" y="172" class="lbl" text-anchor="middle">0.8</text><rect x="464.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.9-1.0: 0</title></rect><text x="463.6" y="172" class="lbl" text-anchor="middle">0.9</text><line x1="52.2" x2="52.2" y1="14" y2="156" class="real"/><text x="56.2" y="21" class="lbl strong">limit 0.05</text><text x="512" y="186" class="lbl" text-anchor="end">gate 2 p-value · 11 tests</text></svg></div>
+  <div class="card"><h3>Gate 2 p-values, all stored tests</h3><p class="cap">46 stored results. Honest noise is flat; a pile in the first bin is the real edge (or overfitting you should distrust).</p><svg viewBox="0 0 520 190" class="chart pdist" role="img" aria-label="p-value distribution"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><rect x="29.0" y="22.0" width="46.4" height="134.0" rx="2" class="bar hit"><title>p 0.0-0.1: 10</title></rect><text x="52.2" y="18.0" class="lbl" text-anchor="middle">10</text><text x="28.0" y="172" class="lbl" text-anchor="middle">0.0</text><rect x="77.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.1-0.2: 0</title></rect><text x="76.4" y="172" class="lbl" text-anchor="middle">0.1</text><rect x="125.8" y="129.2" width="46.4" height="26.8" rx="2" class="bar"><title>p 0.2-0.3: 2</title></rect><text x="149.0" y="125.2" class="lbl" text-anchor="middle">2</text><text x="124.8" y="172" class="lbl" text-anchor="middle">0.2</text><rect x="174.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.3-0.4: 0</title></rect><text x="173.2" y="172" class="lbl" text-anchor="middle">0.3</text><rect x="222.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.4-0.5: 0</title></rect><text x="221.6" y="172" class="lbl" text-anchor="middle">0.4</text><rect x="271.0" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.5-0.6: 0</title></rect><text x="270.0" y="172" class="lbl" text-anchor="middle">0.5</text><rect x="319.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.6-0.7: 0</title></rect><text x="318.4" y="172" class="lbl" text-anchor="middle">0.6</text><rect x="367.8" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.7-0.8: 0</title></rect><text x="366.8" y="172" class="lbl" text-anchor="middle">0.7</text><rect x="416.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.8-0.9: 0</title></rect><text x="415.2" y="172" class="lbl" text-anchor="middle">0.8</text><rect x="464.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.9-1.0: 0</title></rect><text x="463.6" y="172" class="lbl" text-anchor="middle">0.9</text><line x1="52.2" x2="52.2" y1="14" y2="156" class="real"/><text x="56.2" y="21" class="lbl strong">limit 0.05</text><text x="512" y="186" class="lbl" text-anchor="end">gate 2 p-value · 12 tests</text></svg></div>
   
 </div>
 
 <h2>Strategies</h2>
 <div class="toolbar" id="toolbar">
-  <button type="button" class="chip" data-filter="ALL" aria-pressed="true">All <span class="muted">3</span></button><button type="button" class="chip" data-filter="HELD" aria-pressed="false">Held <span class="muted">1</span></button><button type="button" class="chip" data-filter="FAIL" aria-pressed="false">Fail <span class="muted">1</span></button><button type="button" class="chip" data-filter="REJECTED" aria-pressed="false">Rejected <span class="muted">1</span></button>
-  
+  <button type="button" class="chip" data-filter="ALL" aria-pressed="true">All <span class="muted">10</span></button><button type="button" class="chip" data-filter="FAIL" aria-pressed="false">Fail <span class="muted">10</span></button>
+  <span class="tsep"></span><button type="button" class="chip srcchip" data-source-filter="Opus 5.5" aria-pressed="false">Opus 5.5 <span class="muted">5</span></button><button type="button" class="chip srcchip" data-source-filter="Astra 6.2" aria-pressed="false">Astra 6.2 <span class="muted">5</span></button>
   <span class="sp"></span>
   <label class="muted small">Sort <select id="sort"><option value="verdict">Verdict</option><option value="gates">Gates passed</option><option value="p2">Gate 2 p-value</option><option value="name">Name</option><option value="symbol">Symbol</option></select></label>
   <button type="button" id="toggle-all">Expand all</button>
 </div>
 <div id="strats">
 
-<details class="strat" data-verdict="FAIL" data-gates="2" data-p2="0.2" data-name="&lt;b&gt;x&lt;/b&gt;" data-symbol="BTCUSDT" data-source="Opus 5.5" data-ord="0">
+<details class="strat" data-verdict="FAIL" data-gates="1" data-p2="0.029970029970029972" data-name="btc daily trend diffusion" data-symbol="BTCUSDT" data-source="Opus 5.5" data-ord="0">
   <summary>
     <span class="tag FAIL">FAIL</span>
-    <span class="sname">&lt;b&gt;x&lt;/b&gt;</span>
-    <span class="pips sright" title="gates 1-4"><i class="pip ok"></i><i class="pip no"></i><i class="pip ok"></i><i class="pip none"></i></span>
-    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>BTCUSDT &middot; 4h</span><span>ema_cross</span><span>long_only</span>
-      <span class="mono">p2 0.200</span>
+    <span class="sname">BTC daily trend diffusion</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip ok"></i><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>BTCUSDT &middot; 1d</span><span>tsmom</span><span>long_only</span>
+      <span class="mono">p2 0.030</span>
       </span>
   </summary>
   <div class="body">
-    <p class="muted small">id <code>k1</code></p>
-    <p><b>Edge:</b> e</p><p><b>Who loses:</b> w</p>
+    <p class="muted small">id <code>1998b31da1d024d2</code></p>
+    <p><b>Edge:</b> News and capital reach BTC slowly, through allocators who rebalance monthly or quarterly and ETF flows that build over weeks, so daily returns tend to keep their sign for several weeks.</p><p><b>Who loses:</b> Holders who sell into strength to rebalance on a schedule, and discretionary traders who take profit early in a move that keeps going.</p>
     
-    
+    <p><b>Validator:</b> BTCUSDT 1d long-only time-series momentum passed Gate 1. It chose a broad plateau (lookback 20, threshold 5, plateau ratio 0.94) with 65 trades, a profit factor of 1.25 and a 0.92 Sharpe. It then failed Gate 2. The shuffled-data test gave p = 0.030, above the 0.01 cutoff, so running the optimizer on random noise finds a similar &#39;edge&#39; too often to rule out luck. Gate 2 (significance test) killed it.</p>
     
     <div class="gates">
     
     <div class="gate ok">
       <div class="gh"><b>1 &middot; In-sample</b><span class="tag PASS">pass</span></div>
-      <div class="small">best {&#39;a&#39;: 1} &rarr; <span class="mono">-</span></div>
-      <div class="small">plateau pick {&#39;a&#39;: 1} &rarr; <span class="mono">-</span> (ratio -)</div>
-      
-      <div style="margin-top:8px"><div class="heatcap">a &darr; &times;  &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th></th></tr><tr><th>1</th><td style="--a:0.10" class="best sel">1.00</td></tr><tr><th>2</th><td style="--a:0.90" class="">1.20</td></tr><tr><th>3</th><td class="na">-</td></tr></table></div></div>
+      <div class="small">best {&#39;lookback&#39;: 30, &#39;threshold&#39;: 5.0} &rarr; <span class="mono">1.383</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 20, &#39;threshold&#39;: 5.0} &rarr; <span class="mono">1.304</span> (ratio 0.94)</div>
+      <div class="muted small">return 318.5% &middot; DD -43.6% &middot; Sharpe 0.92 &middot; 65 trades &middot; win 38.5%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; threshold &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>0.0</th><th>2.0</th><th>5.0</th></tr><tr><th>10</th><td style="--a:0.17" class="">1.17</td><td style="--a:0.10" class="">1.15</td><td style="--a:0.58" class="">1.29</td></tr><tr><th>15</th><td style="--a:0.17" class="">1.17</td><td style="--a:0.51" class="">1.27</td><td style="--a:0.62" class="">1.30</td></tr><tr><th>20</th><td style="--a:0.41" class="">1.24</td><td style="--a:0.37" class="">1.23</td><td style="--a:0.46" class="sel">1.25</td></tr><tr><th>30</th><td style="--a:0.71" class="">1.33</td><td style="--a:0.85" class="">1.37</td><td style="--a:0.90" class="best">1.38</td></tr><tr><th>45</th><td style="--a:0.44" class="">1.25</td><td style="--a:0.55" class="">1.28</td><td style="--a:0.47" class="">1.26</td></tr><tr><th>60</th><td style="--a:0.43" class="">1.24</td><td style="--a:0.47" class="">1.26</td><td style="--a:0.51" class="">1.27</td></tr></table></div></div>
       </div>
     <div class="gate no">
-      <div class="gh"><b>2 &middot; Permutation</b><span class="small mono">p = 0.2000 &middot; 5 shuffles</span></div>
-      <svg viewBox="0 0 360 150" class="chart hist" role="img" aria-label="permutation histogram, real score 1.100 · p=0.2000"><rect x="8.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="20.8" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="33.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="45.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="57.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="69.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="82.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="94.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="106.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="119.1" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="131.4" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="143.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="155.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="168.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="180.5" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="192.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="205.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="217.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="229.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="241.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="254.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="266.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="278.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="291.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="303.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="315.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="327.9" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar hit"><title>1 shuffles</title></rect><rect x="340.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><line x1="8" x2="352" y1="124" y2="124" class="axis"/><text x="8" y="142" class="lbl">0.9</text><text x="352" y="142" class="lbl" text-anchor="end">1.2</text><text x="180.0" y="142" class="lbl" text-anchor="middle">shuffled-data score</text><line x1="233.1" x2="233.1" y1="12" y2="124" class="real"/><circle cx="233.1" cy="12" r="3" class="realdot"/><text x="238.1" y="22" class="lbl strong" text-anchor="start">real 1.100 · p=0.2000</text></svg>
-      </div>
-    <div class="gate ok">
-      <div class="gh"><b>3 &middot; Walk-forward</b><span class="small mono">-y OOS</span></div>
-      <div class="small">objective <span class="mono">1.100</span> &middot; return - &middot; DD -</div>
-      <div class="muted small"> re-optimizations, params changed &times;, last </div><svg viewBox="0 0 360 150" class="chart eq" role="img" aria-label="walk-forward equity, final x1.30, max drawdown -18.2%"><line x1="8" x2="352" y1="94.2" y2="94.2" class="zero"/><polygon points="8.0,94.2 122.7,63.6 237.3,63.6 352.0,10.0 352.0,10.0 237.3,128.0 122.7,63.6 8.0,94.2" class="ddband"/><polyline points="8.0,94.2 122.7,63.6 237.3,63.6 352.0,10.0" class="peak"/><polyline points="8.0,94.2 122.7,63.6 237.3,128.0 352.0,10.0" class="line"/><circle cx="237.3" cy="128.0" r="3" class="ddpt"/><text x="8" y="144" class="lbl">start x1.00</text><text x="180.0" y="144" class="lbl" text-anchor="middle">shaded = drawdown, worst -18.2%</text><text x="352" y="144" class="lbl strong" text-anchor="end">end x1.30</text></svg>
-      </div>
+      <div class="gh"><b>2 &middot; Permutation</b><span class="small mono">p = 0.0300 &middot; 1000 shuffles</span></div>
+      <svg viewBox="0 0 360 150" class="chart hist" role="img" aria-label="permutation histogram, real score 1.383 · p=0.0300"><rect x="8.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="20.8" y="123.1" width="11.3" height="0.9" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="33.1" y="123.1" width="11.3" height="0.9" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="45.4" y="121.3" width="11.3" height="2.7" rx="1.5" class="bar"><title>3 shuffles</title></rect><rect x="57.6" y="114.1" width="11.3" height="9.9" rx="1.5" class="bar"><title>11 shuffles</title></rect><rect x="69.9" y="100.6" width="11.3" height="23.4" rx="1.5" class="bar"><title>26 shuffles</title></rect><rect x="82.2" y="99.7" width="11.3" height="24.3" rx="1.5" class="bar"><title>27 shuffles</title></rect><rect x="94.5" y="51.2" width="11.3" height="72.8" rx="1.5" class="bar"><title>81 shuffles</title></rect><rect x="106.8" y="51.2" width="11.3" height="72.8" rx="1.5" class="bar"><title>81 shuffles</title></rect><rect x="119.1" y="40.5" width="11.3" height="83.5" rx="1.5" class="bar"><title>93 shuffles</title></rect><rect x="131.4" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>118 shuffles</title></rect><rect x="143.6" y="33.3" width="11.3" height="90.7" rx="1.5" class="bar"><title>101 shuffles</title></rect><rect x="155.9" y="33.3" width="11.3" height="90.7" rx="1.5" class="bar"><title>101 shuffles</title></rect><rect x="168.2" y="36.0" width="11.3" height="88.0" rx="1.5" class="bar"><title>98 shuffles</title></rect><rect x="180.5" y="65.6" width="11.3" height="58.4" rx="1.5" class="bar"><title>65 shuffles</title></rect><rect x="192.8" y="85.4" width="11.3" height="38.6" rx="1.5" class="bar"><title>43 shuffles</title></rect><rect x="205.1" y="90.8" width="11.3" height="33.2" rx="1.5" class="bar"><title>37 shuffles</title></rect><rect x="217.4" y="97.9" width="11.3" height="26.1" rx="1.5" class="bar"><title>29 shuffles</title></rect><rect x="229.6" y="89.9" width="11.3" height="34.1" rx="1.5" class="bar"><title>38 shuffles</title></rect><rect x="241.9" y="113.2" width="11.3" height="10.8" rx="1.5" class="bar"><title>12 shuffles</title></rect><rect x="254.2" y="110.5" width="11.3" height="13.5" rx="1.5" class="bar hit"><title>15 shuffles</title></rect><rect x="266.5" y="121.3" width="11.3" height="2.7" rx="1.5" class="bar hit"><title>3 shuffles</title></rect><rect x="278.8" y="118.6" width="11.3" height="5.4" rx="1.5" class="bar hit"><title>6 shuffles</title></rect><rect x="291.1" y="119.5" width="11.3" height="4.5" rx="1.5" class="bar hit"><title>5 shuffles</title></rect><rect x="303.4" y="122.2" width="11.3" height="1.8" rx="1.5" class="bar hit"><title>2 shuffles</title></rect><rect x="315.6" y="122.2" width="11.3" height="1.8" rx="1.5" class="bar hit"><title>2 shuffles</title></rect><rect x="327.9" y="123.1" width="11.3" height="0.9" rx="1.5" class="bar hit"><title>1 shuffles</title></rect><rect x="340.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><line x1="8" x2="352" y1="124" y2="124" class="axis"/><text x="8" y="142" class="lbl">0.992</text><text x="352" y="142" class="lbl" text-anchor="end">1.52</text><text x="180.0" y="142" class="lbl" text-anchor="middle">shuffled-data score</text><line x1="257.9" x2="257.9" y1="12" y2="124" class="real"/><circle cx="257.9" cy="12" r="3" class="realdot"/><text x="252.9" y="22" class="lbl strong" text-anchor="end">real 1.383 · p=0.0300</text></svg>
+      <ul class="reasons"><li>p = 0.030 &gt;= 0.01: the optimizer finds as much &#39;edge&#39; in shuffled noise</li></ul></div>
+    
     
     </div>
   </div>
 </details>
 
-<details class="strat" data-verdict="REJECTED" data-gates="2" data-p2="0.2" data-name="&lt;b&gt;x&lt;/b&gt;" data-symbol="BTCUSDT" data-source="Opus 5.5" data-ord="1">
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth collateral liquidation cascade" data-symbol="ETHUSDT" data-source="Astra 6.2" data-ord="1">
   <summary>
-    <span class="tag REJECTED">REJECTED</span>
-    <span class="sname">&lt;b&gt;x&lt;/b&gt;</span>
-    <span class="pips sright" title="gates 1-4"><i class="pip ok"></i><i class="pip no"></i><i class="pip ok"></i><i class="pip none"></i></span>
-    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>BTCUSDT &middot; 4h</span><span>ema_cross</span><span>long_only</span>
-      <span class="mono">p2 0.200</span>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH collateral liquidation cascade</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator_2" title="proposed by idea_generator_2">Astra 6.2</span><span>ETHUSDT &middot; 4h</span><span>donchian_breakout</span><span>short_only</span>
+      
       </span>
   </summary>
   <div class="body">
-    <p class="muted small">id <code>k1</code></p>
-    <p><b>Edge:</b> e</p><p><b>Who loses:</b> w</p>
+    <p class="muted small">id <code>dbb43b2b506ee45e</code></p>
+    <p><b>Edge:</b> A break below a recent ETH low can expose successive borrowers to liquidation, extending the decline as their collateral is sold.</p><p><b>Who loses:</b> Dip buyers who absorb the first collateral sales take losses when the next group of loans reaches liquidation.</p>
     
-    
+    <p><b>Validator:</b> ETHUSDT 4h short-only Donchian breakout lost money: -53% total return, a -61% drawdown and a profit factor of 0.94 on 71 trades. The smoothed plateau profit factor was 0.988, below the 1.1 minimum, so even the best stable area of the grid loses money. Gate 1 (plateau/robustness) killed it.</p>
     
     <div class="gates">
     
-    <div class="gate ok">
-      <div class="gh"><b>1 &middot; In-sample</b><span class="tag PASS">pass</span></div>
-      <div class="small">best {&#39;a&#39;: 1} &rarr; <span class="mono">-</span></div>
-      <div class="small">plateau pick {&#39;a&#39;: 1} &rarr; <span class="mono">-</span> (ratio -)</div>
-      
-      <div style="margin-top:8px"><div class="heatcap">a &darr; &times;  &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th></th></tr><tr><th>1</th><td style="--a:0.10" class="best sel">1.00</td></tr><tr><th>2</th><td style="--a:0.90" class="">1.20</td></tr><tr><th>3</th><td class="na">-</td></tr></table></div></div>
-      </div>
     <div class="gate no">
-      <div class="gh"><b>2 &middot; Permutation</b><span class="small mono">p = 0.2000 &middot; 5 shuffles</span></div>
-      <svg viewBox="0 0 360 150" class="chart hist" role="img" aria-label="permutation histogram, real score 1.100 · p=0.2000"><rect x="8.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="20.8" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="33.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="45.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="57.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="69.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="82.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="94.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="106.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="119.1" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="131.4" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="143.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="155.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="168.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="180.5" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="192.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="205.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="217.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="229.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="241.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="254.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="266.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="278.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="291.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="303.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="315.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="327.9" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar hit"><title>1 shuffles</title></rect><rect x="340.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><line x1="8" x2="352" y1="124" y2="124" class="axis"/><text x="8" y="142" class="lbl">0.9</text><text x="352" y="142" class="lbl" text-anchor="end">1.2</text><text x="180.0" y="142" class="lbl" text-anchor="middle">shuffled-data score</text><line x1="233.1" x2="233.1" y1="12" y2="124" class="real"/><circle cx="233.1" cy="12" r="3" class="realdot"/><text x="238.1" y="22" class="lbl strong" text-anchor="start">real 1.100 · p=0.2000</text></svg>
-      </div>
-    <div class="gate ok">
-      <div class="gh"><b>3 &middot; Walk-forward</b><span class="small mono">-y OOS</span></div>
-      <div class="small">objective <span class="mono">1.100</span> &middot; return - &middot; DD -</div>
-      <div class="muted small"> re-optimizations, params changed &times;, last </div><svg viewBox="0 0 360 150" class="chart eq" role="img" aria-label="walk-forward equity, final x1.30, max drawdown -18.2%"><line x1="8" x2="352" y1="94.2" y2="94.2" class="zero"/><polygon points="8.0,94.2 122.7,63.6 237.3,63.6 352.0,10.0 352.0,10.0 237.3,128.0 122.7,63.6 8.0,94.2" class="ddband"/><polyline points="8.0,94.2 122.7,63.6 237.3,63.6 352.0,10.0" class="peak"/><polyline points="8.0,94.2 122.7,63.6 237.3,128.0 352.0,10.0" class="line"/><circle cx="237.3" cy="128.0" r="3" class="ddpt"/><text x="8" y="144" class="lbl">start x1.00</text><text x="180.0" y="144" class="lbl" text-anchor="middle">shaded = drawdown, worst -18.2%</text><text x="352" y="144" class="lbl strong" text-anchor="end">end x1.30</text></svg>
-      </div>
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 180, &#39;exit_lookback&#39;: 10} &rarr; <span class="mono">1.030</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 40, &#39;exit_lookback&#39;: 10} &rarr; <span class="mono">0.988</span> (ratio 0.96)</div>
+      <div class="muted small">return -53.1% &middot; DD -61.0% &middot; Sharpe -0.42 &middot; 71 trades &middot; win 31.0%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; exit_lookback &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>10</th><th>20</th><th>30</th><th>40</th></tr><tr><th>20</th><td style="--a:0.51" class="">0.97</td><td class="na">-</td><td class="na">-</td><td class="na">-</td></tr><tr><th>40</th><td style="--a:0.71" class="sel">1.00</td><td style="--a:0.54" class="">0.98</td><td style="--a:0.36" class="">0.95</td><td class="na">-</td></tr><tr><th>60</th><td style="--a:0.69" class="">1.00</td><td style="--a:0.48" class="">0.97</td><td style="--a:0.44" class="">0.96</td><td style="--a:0.70" class="">1.00</td></tr><tr><th>90</th><td style="--a:0.61" class="">0.99</td><td style="--a:0.39" class="">0.96</td><td style="--a:0.32" class="">0.95</td><td style="--a:0.68" class="">1.00</td></tr><tr><th>120</th><td style="--a:0.25" class="">0.94</td><td style="--a:0.11" class="">0.92</td><td style="--a:0.10" class="">0.91</td><td style="--a:0.37" class="">0.95</td></tr><tr><th>180</th><td style="--a:0.90" class="best">1.03</td><td style="--a:0.61" class="">0.99</td><td style="--a:0.44" class="">0.96</td><td style="--a:0.76" class="">1.01</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.988 &lt; 1.1</li></ul></div>
+    
+    
     
     </div>
   </div>
 </details>
 
-<details class="strat" data-verdict="HELD" data-gates="0" data-p2="9" data-name="(unnamed)" data-symbol="" data-source="Opus 5.5" data-ord="2">
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth us-session flow bias" data-symbol="ETHUSDT" data-source="Opus 5.5" data-ord="2">
   <summary>
-    <span class="tag HELD">HELD</span>
-    <span class="sname">(unnamed)</span>
-    <span class="pips sright" title="gates 1-4"><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
-    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span> &middot; </span><span></span><span>long_short</span>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH US-session flow bias</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>ETHUSDT &middot; 1h</span><span>session_bias</span><span>long_short</span>
       
       </span>
   </summary>
   <div class="body">
+    <p class="muted small">id <code>62060c02a430ced8</code></p>
+    <p><b>Edge:</b> US ETF creations and redemptions, CME-linked hedging and US desk flow are concentrated in the US cash session, which may push ETH up during those hours and leave it drifting lower or flat when that flow is absent.</p><p><b>Who loses:</b> Off-hours traders who pay for the gap the next US session fills, and in-session sellers who give up inventory to the predictable bid from US flow.</p>
     
-    
-    
-    
+    <p><b>Validator:</b> ETHUSDT 1h long/short session bias was always in the market and made 2,923 trades. Fees and slippage of about 409% wiped out the account (-99.4% return, -99.6% drawdown). The plateau profit factor was 0.962, below 1.1, so there is no time-of-day edge large enough to cover trading costs. Gate 1 (plateau/robustness) killed it.</p>
     
     <div class="gates">
     
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;start_hour&#39;: 16, &#39;length_hours&#39;: 8} &rarr; <span class="mono">0.972</span></div>
+      <div class="small">plateau pick {&#39;start_hour&#39;: 14, &#39;length_hours&#39;: 8} &rarr; <span class="mono">0.962</span> (ratio 0.99)</div>
+      <div class="muted small">return -99.4% &middot; DD -99.5% &middot; Sharpe -1.58 &middot; 2923 trades &middot; win 46.7%</div>
+      <div style="margin-top:8px"><div class="heatcap">start_hour &darr; &times; length_hours &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>2</th><th>4</th><th>6</th><th>8</th></tr><tr><th>0</th><td style="--a:0.46" class="">0.94</td><td style="--a:0.10" class="">0.91</td><td style="--a:0.20" class="">0.91</td><td style="--a:0.32" class="">0.92</td></tr><tr><th>4</th><td style="--a:0.48" class="">0.94</td><td style="--a:0.61" class="">0.95</td><td style="--a:0.56" class="">0.94</td><td style="--a:0.67" class="">0.95</td></tr><tr><th>8</th><td style="--a:0.33" class="">0.93</td><td style="--a:0.44" class="">0.93</td><td style="--a:0.57" class="">0.94</td><td style="--a:0.62" class="">0.95</td></tr><tr><th>12</th><td style="--a:0.51" class="">0.94</td><td style="--a:0.57" class="">0.94</td><td style="--a:0.62" class="">0.95</td><td style="--a:0.69" class="">0.95</td></tr><tr><th>13</th><td style="--a:0.42" class="">0.93</td><td style="--a:0.63" class="">0.95</td><td style="--a:0.69" class="">0.95</td><td style="--a:0.80" class="">0.96</td></tr><tr><th>14</th><td style="--a:0.43" class="">0.93</td><td style="--a:0.49" class="">0.94</td><td style="--a:0.56" class="">0.94</td><td style="--a:0.80" class="sel">0.96</td></tr><tr><th>16</th><td style="--a:0.44" class="">0.93</td><td style="--a:0.50" class="">0.94</td><td style="--a:0.75" class="">0.96</td><td style="--a:0.90" class="best">0.97</td></tr><tr><th>20</th><td style="--a:0.62" class="">0.95</td><td style="--a:0.77" class="">0.96</td><td style="--a:0.85" class="">0.97</td><td style="--a:0.49" class="">0.94</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.962 &lt; 1.1</li></ul></div>
     
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="bch miners funding fixed bills" data-symbol="BCHUSDT" data-source="Astra 6.2" data-ord="3">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">BCH miners funding fixed bills</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator_2" title="proposed by idea_generator_2">Astra 6.2</span><span>BCHUSDT &middot; 4h</span><span>tsmom</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>8cfcb4f943cb161a</code></p>
+    <p><b>Edge:</b> Miners that fund fixed dollar expenses from current BCH production must sell more coins as the price falls, potentially extending a decline across payment cycles.</p><p><b>Who loses:</b> Buyers who take miner inventory early in the decline absorb losses if later sales clear at lower prices.</p>
+    
+    <p><b>Validator:</b> BCHUSDT 4h short-only time-series momentum returned -52% with a -73% drawdown and a profit factor of 0.97 over 288 trades. The plateau profit factor of 1.035 is barely above break-even and below the 1.1 minimum. Gate 1 (plateau/robustness) killed it.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 36, &#39;threshold&#39;: 1.0} &rarr; <span class="mono">1.056</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 48, &#39;threshold&#39;: 1.0} &rarr; <span class="mono">1.035</span> (ratio 0.98)</div>
+      <div class="muted small">return -51.6% &middot; DD -72.9% &middot; Sharpe -0.29 &middot; 288 trades &middot; win 35.8%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; threshold &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>0.0</th><th>1.0</th><th>2.0</th><th>3.0</th></tr><tr><th>6</th><td style="--a:0.32" class="">0.90</td><td style="--a:0.20" class="">0.87</td><td style="--a:0.10" class="">0.85</td><td style="--a:0.29" class="">0.90</td></tr><tr><th>12</th><td style="--a:0.54" class="">0.96</td><td style="--a:0.45" class="">0.94</td><td style="--a:0.39" class="">0.92</td><td style="--a:0.43" class="">0.93</td></tr><tr><th>18</th><td style="--a:0.77" class="">1.02</td><td style="--a:0.80" class="">1.03</td><td style="--a:0.73" class="">1.01</td><td style="--a:0.67" class="">1.00</td></tr><tr><th>24</th><td style="--a:0.80" class="">1.03</td><td style="--a:0.75" class="">1.02</td><td style="--a:0.63" class="">0.98</td><td style="--a:0.71" class="">1.01</td></tr><tr><th>36</th><td style="--a:0.86" class="">1.05</td><td style="--a:0.90" class="best">1.06</td><td style="--a:0.90" class="">1.06</td><td style="--a:0.88" class="">1.05</td></tr><tr><th>48</th><td style="--a:0.74" class="">1.01</td><td style="--a:0.81" class="sel">1.03</td><td style="--a:0.80" class="">1.03</td><td style="--a:0.69" class="">1.00</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 1.035 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="bch liquidation overshoot fade" data-symbol="BCHUSDT" data-source="Opus 5.5" data-ord="4">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">BCH liquidation overshoot fade</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>BCHUSDT &middot; 2h</span><span>volume_shock_fade</span><span>long_short</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>7b2ff3a88cc31df1</code></p>
+    <p><b>Edge:</b> BCH has thin derivatives liquidity relative to its open interest, so a burst of forced liquidations overshoots fair value, and the move partly reverses over the next several bars once the forced flow is done.</p><p><b>Who loses:</b> Over-leveraged positions forced out at the extreme by margin calls, and momentum chasers who pile into the spike.</p>
+    
+    <p><b>Validator:</b> BCHUSDT 2h long/short volume-shock fade made a profit (+67%) but had a -69% drawdown on only a 1.05 profit factor across 147 trades. The plateau profit factor of 1.041 is below 1.1, so the edge is too thin to be trusted after costs. Gate 1 (plateau/robustness) killed it.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;vol_lookback&#39;: 100, &#39;vol_mult&#39;: 5.0, &#39;hold&#39;: 6} &rarr; <span class="mono">1.116</span></div>
+      <div class="small">plateau pick {&#39;vol_lookback&#39;: 100, &#39;vol_mult&#39;: 5.0, &#39;hold&#39;: 12} &rarr; <span class="mono">1.041</span> (ratio 0.93)</div>
+      <div class="muted small">return 66.6% &middot; DD -68.6% &middot; Sharpe 0.29 &middot; 147 trades &middot; win 55.1%</div>
+      <div style="margin-top:8px"><div class="heatcap">vol_lookback &darr; &times; vol_mult &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>2.0</th><th>3.0</th><th>4.0</th><th>5.0</th></tr><tr><th>20</th><td style="--a:0.32" class="">0.99</td><td style="--a:0.10" class="">0.95</td><td style="--a:0.21" class="">0.97</td><td style="--a:0.19" class="">0.97</td></tr><tr><th>50</th><td style="--a:0.46" class="">1.02</td><td style="--a:0.21" class="">0.97</td><td style="--a:0.35" class="">1.00</td><td style="--a:0.21" class="">0.97</td></tr><tr><th>100</th><td style="--a:0.27" class="">0.98</td><td style="--a:0.43" class="">1.02</td><td style="--a:0.54" class="">1.04</td><td style="--a:0.90" class="best sel">1.12</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 1.041 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="btc staggered risk cuts" data-symbol="BTCUSDT" data-source="Astra 6.2" data-ord="5">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">BTC staggered risk cuts</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator_2" title="proposed by idea_generator_2">Astra 6.2</span><span>BTCUSDT &middot; 4h</span><span>ema_cross</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>a8f8b15dfeca166d</code></p>
+    <p><b>Edge:</b> After a BTC selloff raises measured volatility, funds with different risk-review schedules can reduce exposure on successive days and sustain downward pressure.</p><p><b>Who loses:</b> Dealers that warehouse BTC from the first funds to cut risk can lose inventory value when slower funds sell.</p>
+    
+    <p><b>Validator:</b> BTCUSDT 4h short-only EMA crossover lost 41% with a -52% drawdown. It made only 39 trades and won 20.5% of them, for a profit factor of 0.97. The plateau profit factor of 1.016 is below 1.1, so shorting BTC on trend crosses showed no real edge. Gate 1 (plateau/robustness) killed it.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;fast&#39;: 8, &#39;slow&#39;: 200} &rarr; <span class="mono">1.029</span></div>
+      <div class="small">plateau pick {&#39;fast&#39;: 8, &#39;slow&#39;: 300} &rarr; <span class="mono">1.016</span> (ratio 0.99)</div>
+      <div class="muted small">return -41.5% &middot; DD -51.9% &middot; Sharpe -0.31 &middot; 39 trades &middot; win 20.5%</div>
+      <div style="margin-top:8px"><div class="heatcap">fast &darr; &times; slow &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>50</th><th>75</th><th>100</th><th>150</th><th>200</th><th>300</th></tr><tr><th>8</th><td style="--a:0.14" class="">0.97</td><td style="--a:0.19" class="">0.97</td><td style="--a:0.33" class="">0.98</td><td style="--a:0.52" class="">1.00</td><td style="--a:0.90" class="best">1.03</td><td style="--a:0.69" class="sel">1.01</td></tr><tr><th>12</th><td style="--a:0.10" class="">0.96</td><td style="--a:0.36" class="">0.98</td><td style="--a:0.38" class="">0.99</td><td style="--a:0.55" class="">1.00</td><td style="--a:0.79" class="">1.02</td><td style="--a:0.70" class="">1.01</td></tr><tr><th>20</th><td style="--a:0.11" class="">0.96</td><td style="--a:0.29" class="">0.98</td><td style="--a:0.29" class="">0.98</td><td style="--a:0.51" class="">1.00</td><td style="--a:0.67" class="">1.01</td><td style="--a:0.75" class="">1.02</td></tr><tr><th>30</th><td style="--a:0.20" class="">0.97</td><td style="--a:0.33" class="">0.98</td><td style="--a:0.20" class="">0.97</td><td style="--a:0.81" class="">1.02</td><td style="--a:0.66" class="">1.01</td><td style="--a:0.54" class="">1.00</td></tr><tr><th>40</th><td style="--a:0.20" class="">0.97</td><td style="--a:0.30" class="">0.98</td><td style="--a:0.43" class="">0.99</td><td style="--a:0.63" class="">1.01</td><td style="--a:0.50" class="">1.00</td><td style="--a:0.42" class="">0.99</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 1.016 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="doge retail blow-off fade" data-symbol="DOGEUSDT" data-source="Opus 5.5" data-ord="6">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">DOGE retail blow-off fade</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>DOGEUSDT &middot; 4h</span><span>volume_shock_fade</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>46cfa93c21f56b92</code></p>
+    <p><b>Edge:</b> DOGE&#39;s upside volume spikes are driven by retail attention and social-media catalysts that bring no new fundamental buyers, so the price tends to give back the spike once the attention fades.</p><p><b>Who loses:</b> Late retail buyers who chase the blow-off bar, and longs who buy at the top on leverage.</p>
+    
+    <p><b>Validator:</b> DOGEUSDT 4h short-only volume-shock fade lost the whole account (-100% return and drawdown). It won about 60% of its trades, but the losses were much larger than the wins, for a profit factor of 0.40. The plateau profit factor of 0.817 is far below 1.1. Gate 1 (plateau/robustness) killed it.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;vol_lookback&#39;: 20, &#39;vol_mult&#39;: 2.0, &#39;hold&#39;: 12} &rarr; <span class="mono">0.861</span></div>
+      <div class="small">plateau pick {&#39;vol_lookback&#39;: 20, &#39;vol_mult&#39;: 2.0, &#39;hold&#39;: 12} &rarr; <span class="mono">0.817</span> (ratio 0.95)</div>
+      <div class="muted small">return -100.0% &middot; DD -100.0% &middot; Sharpe -0.63 &middot; 251 trades &middot; win 59.8%</div>
+      <div style="margin-top:8px"><div class="heatcap">vol_lookback &darr; &times; vol_mult &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>2.0</th><th>3.0</th><th>4.0</th><th>5.0</th></tr><tr><th>20</th><td style="--a:0.90" class="best sel">0.86</td><td style="--a:0.70" class="">0.81</td><td style="--a:0.62" class="">0.79</td><td style="--a:0.86" class="">0.85</td></tr><tr><th>50</th><td style="--a:0.86" class="">0.85</td><td style="--a:0.40" class="">0.74</td><td style="--a:0.10" class="">0.67</td><td style="--a:0.10" class="">0.67</td></tr><tr><th>100</th><td style="--a:0.83" class="">0.84</td><td style="--a:0.44" class="">0.75</td><td style="--a:0.43" class="">0.75</td><td style="--a:0.60" class="">0.79</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.817 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="dot delayed unstaking sales" data-symbol="DOTUSDT" data-source="Astra 6.2" data-ord="7">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">DOT delayed unstaking sales</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator_2" title="proposed by idea_generator_2">Astra 6.2</span><span>DOTUSDT &middot; 4h</span><span>tsmom</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>0b63470da443396c</code></p>
+    <p><b>Edge:</b> If a DOT decline prompts holders to unstake on successive days, the unbonding delay can spread their eventual sales beyond the initial drawdown.</p><p><b>Who loses:</b> Buyers who absorb the first newly liquid tokens face further markdowns as later holders become able to sell.</p>
+    
+    <p><b>Validator:</b> DOTUSDT 4h short-only time-series momentum returned -49% with a -72% drawdown and a profit factor of 0.98 over 185 trades. The plateau profit factor of 1.029 is below 1.1, and the selected parameters sit at the edge of the grid (lookback 90). Gate 1 (plateau/robustness) killed it.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 90, &#39;threshold&#39;: 0.0} &rarr; <span class="mono">1.046</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 90, &#39;threshold&#39;: 0.0} &rarr; <span class="mono">1.029</span> (ratio 0.98)</div>
+      <div class="muted small">return -48.8% &middot; DD -72.3% &middot; Sharpe -0.23 &middot; 185 trades &middot; win 33.5%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; threshold &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>0.0</th><th>1.0</th><th>2.0</th><th>4.0</th></tr><tr><th>6</th><td style="--a:0.47" class="">0.92</td><td style="--a:0.41" class="">0.91</td><td style="--a:0.34" class="">0.89</td><td style="--a:0.10" class="">0.82</td></tr><tr><th>12</th><td style="--a:0.75" class="">1.00</td><td style="--a:0.75" class="">1.00</td><td style="--a:0.70" class="">0.99</td><td style="--a:0.58" class="">0.96</td></tr><tr><th>24</th><td style="--a:0.86" class="">1.04</td><td style="--a:0.85" class="">1.03</td><td style="--a:0.85" class="">1.03</td><td style="--a:0.79" class="">1.01</td></tr><tr><th>42</th><td style="--a:0.83" class="">1.03</td><td style="--a:0.84" class="">1.03</td><td style="--a:0.83" class="">1.03</td><td style="--a:0.74" class="">1.00</td></tr><tr><th>60</th><td style="--a:0.72" class="">1.00</td><td style="--a:0.72" class="">1.00</td><td style="--a:0.73" class="">1.00</td><td style="--a:0.70" class="">0.99</td></tr><tr><th>90</th><td style="--a:0.90" class="best sel">1.05</td><td style="--a:0.89" class="">1.04</td><td style="--a:0.86" class="">1.03</td><td style="--a:0.80" class="">1.02</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 1.029 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth downtrend relief-rally short" data-symbol="ETHUSDT" data-source="Opus 5.5" data-ord="8">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH downtrend relief-rally short</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator" title="proposed by idea_generator">Opus 5.5</span><span>ETHUSDT &middot; 4h</span><span>trend_pullback</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>a197823a19ac4658</code></p>
+    <p><b>Edge:</b> In ETH downtrends, short squeezes and dip-buying produce sharp relief rallies that the longer-term trend then reclaims, so selling an overbought RSI under a falling EMA sells a temporary bounce.</p><p><b>Who loses:</b> Dip buyers and squeezed shorts who buy the relief rally, then end up holding as the downtrend resumes.</p>
+    
+    <p><b>Validator:</b> ETHUSDT 4h short-only trend pullback made only 2 trades in 8,765 bars and was in the market 0.24% of the time. Its 3.78 profit factor and 100% win rate are meaningless on 2 trades, and the plateau ratio of 0.53 shows a narrow spike rather than a plateau. Gate 1 killed it because 2 trades is below the 30-trade minimum.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;trend_len&#39;: 150, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 15.0} &rarr; <span class="mono">4.225</span></div>
+      <div class="small">plateau pick {&#39;trend_len&#39;: 200, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 15.0} &rarr; <span class="mono">2.225</span> (ratio 0.53)</div>
+      <div class="muted small">return 8.6% &middot; DD -0.9% &middot; Sharpe 0.88 &middot; 2 trades &middot; win 100.0%</div>
+      <div style="margin-top:8px"><div class="heatcap">trend_len &darr; &times; rsi_period &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>3</th><th>5</th><th>7</th></tr><tr><th>100</th><td style="--a:0.12" class="">1.01</td><td style="--a:0.25" class="">1.57</td><td style="--a:0.38" class="">2.07</td></tr><tr><th>150</th><td style="--a:0.12" class="">1.00</td><td style="--a:0.31" class="">1.80</td><td style="--a:0.90" class="best">4.22</td></tr><tr><th>200</th><td style="--a:0.12" class="">1.01</td><td style="--a:0.26" class="">1.60</td><td style="--a:0.81" class="sel">3.87</td></tr><tr><th>300</th><td style="--a:0.10" class="">0.93</td><td style="--a:0.18" class="">1.25</td><td style="--a:0.14" class="">1.09</td></tr></table></div></div>
+      <ul class="reasons"><li>only 2 trades (&lt; 30)</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth options hedge feedback" data-symbol="ETHUSDT" data-source="Astra 6.2" data-ord="9">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH options hedge feedback</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span class="src src-idea_generator_2" title="proposed by idea_generator_2">Astra 6.2</span><span>ETHUSDT &middot; 4h</span><span>vol_breakout</span><span>long_short</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>6c23f5cef1f05c52</code></p>
+    <p><b>Edge:</b> When options dealers are net short gamma, a large ETH move can force them to buy into further gains or sell into further declines to maintain their hedges.</p><p><b>Who loses:</b> Short-gamma dealers incur hedging losses as they repeatedly buy ETH higher or sell it lower.</p>
+    
+    <p><b>Validator:</b> ETHUSDT 4h long/short volatility breakout came closest to passing. It had a +429% return, a 0.79 Sharpe and 117 trades, but also a -47% drawdown. Its plateau profit factor was 1.0985, just under the 1.1 minimum, and the raw profit factor was only 1.098, so most of the return likely comes from ETH&#39;s big trends rather than a strong per-trade edge. Gate 1 (plateau/robustness) killed it, narrowly.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;ema_len&#39;: 20, &#39;atr_len&#39;: 28, &#39;mult&#39;: 2.5} &rarr; <span class="mono">1.137</span></div>
+      <div class="small">plateau pick {&#39;ema_len&#39;: 20, &#39;atr_len&#39;: 28, &#39;mult&#39;: 2.5} &rarr; <span class="mono">1.099</span> (ratio 0.97)</div>
+      <div class="muted small">return 429.5% &middot; DD -47.4% &middot; Sharpe 0.79 &middot; 117 trades &middot; win 48.7%</div>
+      <div style="margin-top:8px"><div class="heatcap">ema_len &darr; &times; atr_len &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>14</th><th>28</th></tr><tr><th>20</th><td style="--a:0.80" class="">1.13</td><td style="--a:0.90" class="best sel">1.14</td></tr><tr><th>50</th><td style="--a:0.10" class="">1.06</td><td style="--a:0.30" class="">1.08</td></tr><tr><th>100</th><td style="--a:0.17" class="">1.07</td><td style="--a:0.18" class="">1.07</td></tr><tr><th>150</th><td style="--a:0.23" class="">1.07</td><td style="--a:0.23" class="">1.07</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 1.099 &lt; 1.1</li></ul></div>
     
     
     
@@ -333,7 +557,7 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 <h2>Model usage</h2>
 <div class="grid">
   <div class="card"><h3>Tokens per model</h3><p class="cap">Summed over every night_end event in the research log. Claude-account usage; the dollar figure is API-equivalent, not a bill.</p><div class="usage" role="img" aria-label="token usage per model"><div class="urow"><div class="uname">Opus 5.5<small>12 role-runs · $1.58 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:69.66%" title="input: 166,431"></span><span class="useg cache_write" style="width:14.94%" title="cache write: 35,684"></span><span class="useg cache_read" style="width:2.10%" title="cache read: 5,009"></span><span class="useg output" style="width:13.31%" title="output: 31,800"></span></div><div class="unum">238.9k</div></div><div class="urow"><div class="uname">Fable 5.2<small>6 role-runs · $1.66 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:38.64%" title="input: 92,309"></span><span class="useg output" style="width:9.65%" title="output: 23,054"></span></div><div class="unum">115.4k</div></div><div class="urow"><div class="uname">Sonnet 5.5<small>16 role-runs · $0.47 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:0.01%" title="input: 32"></span><span class="useg cache_write" style="width:36.24%" title="cache write: 86,578"></span><span class="useg cache_read" style="width:5.47%" title="cache read: 13,064"></span><span class="useg output" style="width:5.20%" title="output: 12,419"></span></div><div class="unum">112.1k</div></div><div class="urow"><div class="uname">claude-opus-5-5,claude-fable-5-2<small>3 role-runs · $0.72 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:0.01%" title="input: 12"></span><span class="useg cache_write" style="width:8.67%" title="cache write: 20,707"></span><span class="useg cache_read" style="width:8.03%" title="cache read: 19,181"></span><span class="useg output" style="width:2.68%" title="output: 6,398"></span></div><div class="unum">46.3k</div></div><div class="urow"><div class="uname">Astra 6.2<small>1 role-runs · $0.00 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:6.94%" title="input: 16,575"></span><span class="useg cache_read" style="width:6.38%" title="cache read: 15,232"></span><span class="useg output" style="width:0.70%" title="output: 1,684"></span></div><div class="unum">33.5k</div></div><div class="legend"><span><i class="useg input"></i>input</span><span><i class="useg cache_write"></i>cache write</span><span><i class="useg cache_read"></i>cache read</span><span><i class="useg output"></i>output</span></div></div></div>
-  <div class="card"><h3>Tonight</h3><p class="cap">Per-role usage from the orchestrator.</p><div class="scroll"><table class="plain"><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table><p class="muted small"></p></div></div>
+  <div class="card"><h3>Tonight</h3><p class="cap">Per-role usage from the orchestrator.</p><div class="scroll"><table class="plain"><tr><th>Agent</th><th>Model</th><th>Tokens in</th><th>Tokens out</th><th>of which thinking</th><th>Time</th></tr><tr><td>research_lead</td><td>claude-opus-5-5,claude-fable-5-2</td><td>34,522</td><td>4,462</td><td>3,143</td><td>110.1s</td></tr><tr><td>idea_generator</td><td>claude-opus-5-5,claude-fable-5-2</td><td>35,462</td><td>3,865</td><td>1,491</td><td>75.8s</td></tr><tr><td>idea_generator_2</td><td>gpt-6.2-astra</td><td>33,351</td><td>4,988</td><td>3,049</td><td>201.1s</td></tr><tr><td>sweep_planner</td><td>claude-sonnet-5-5</td><td>8,654</td><td>1,752</td><td>561</td><td>13.9s</td></tr><tr><td>validator</td><td>claude-opus-5-5</td><td>8,474</td><td>1,826</td><td>118</td><td>17.9s</td></tr><tr><td>risk_officer</td><td>claude-sonnet-5-5</td><td>3,044</td><td>124</td><td>0</td><td>3.3s</td></tr><tr><td>brief_writer</td><td>claude-sonnet-5-5</td><td>10,295</td><td>736</td><td>0</td><td>8.3s</td></tr><tr><td>Total</td><td>7 calls</td><td>133,802</td><td>17,753</td><td>8,362</td><td>430s</td></tr></table><p class="muted small">API list-price equivalent: $1.30 (not billed on a subscription; a rough gauge of how much of your usage limit the night took). By model (includes advisor calls): claude-fable-5-2: 38,802 in / 9,202 out over 2 call(s), $0.68; claude-opus-5-5: 78,458 in / 10,153 out over 3 call(s), $0.53; claude-sonnet-5-5: 21,993 in / 2,612 out over 3 call(s), $0.10; gpt-6.2-astra: 33,351 in / 4,988 out over 1 call(s), $0.00.</p></div></div>
 </div>
 
 <h2>Out-of-sample usage</h2>
@@ -343,7 +567,7 @@ table.roster th,table.roster td{text-align:left;white-space:normal}table.roster 
 
 <footer>Paper only. No orders are ever sent. Live prices are read-only public data from Binance USD-M futures and may be delayed or blocked by your network.</footer>
 </main>
-<script type="application/json" id="live-data">{"accounts": [], "symbols": ["BTCUSDT"], "tonight": ["BTCUSDT"]}</script>
+<script type="application/json" id="live-data">{"accounts": [], "symbols": ["BCHUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "ETHUSDT"], "tonight": ["BCHUSDT", "BTCUSDT", "DOGEUSDT", "DOTUSDT", "ETHUSDT"]}</script>
 <script>window.__LIVE__ = true;</script>
 <script>(function () {
   "use strict";
