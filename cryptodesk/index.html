@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Strategy Research Desk</title>
+<style>:root{color-scheme:dark;--bg:#0b0e14;--bg2:#10141c;--card:#141a24;--card2:#1a2230;--fg:#e6eaf2;--muted:#8d97ab;--line:#232c3b;
+--pass:#34d399;--fail:#f87171;--held:#fbbf24;--accent:#7c9cff;--accent2:#b18cff;--bar:#3b4a66;--glow:rgba(124,156,255,.16)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f4f6fa;--bg2:#eceff5;--card:#fff;--card2:#f6f8fc;--fg:#161b26;--muted:#5d677b;--line:#dde2ec;
+--pass:#0e9f6e;--fail:#d92d20;--held:#b7791f;--accent:#3b5bdb;--accent2:#7048e8;--bar:#b4bfd3;--glow:rgba(59,91,219,.10)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6fa;--bg2:#eceff5;--card:#fff;--card2:#f6f8fc;--fg:#161b26;--muted:#5d677b;--line:#dde2ec;
+--pass:#0e9f6e;--fail:#d92d20;--held:#b7791f;--accent:#3b5bdb;--accent2:#7048e8;--bar:#b4bfd3;--glow:rgba(59,91,219,.10)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 400px at 85% -100px,var(--glow),transparent),var(--bg);color:var(--fg);
+font:14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 72px}
+code,.mono,.num{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-variant-numeric:tabular-nums}
+code{font-size:12.5px;background:var(--card2);padding:1px 5px;border-radius:4px}
+h1{font-size:26px;letter-spacing:-.02em;margin:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:38px 0 12px;font-weight:600}
+h3{font-size:15px;margin:0}h4{font-size:14px;margin:12px 0 4px}h4:first-child{margin-top:0}
+.muted{color:var(--muted)}.small{font-size:12.5px}.good{fill:var(--pass)!important}
+a{color:var(--accent)}
+header.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.statusbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.pill{display:inline-flex;gap:7px;align-items:center;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.live{background:var(--pass);box-shadow:0 0 0 0 var(--pass);animation:pulse 2s infinite}.dot.poll{background:var(--held)}.dot.off{background:var(--fail)}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card h3{margin-bottom:2px}.card .cap{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--accent))}
+.kpi span{display:block;color:var(--muted);font-size:12px}.kpi b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:11.5px}
+.k-pass{--c:var(--pass)}.k-fail{--c:var(--fail)}.k-held{--c:var(--held)}.k-acc{--c:var(--accent2)}
+.notice{border-left:3px solid var(--held);background:linear-gradient(90deg,color-mix(in srgb,var(--held) 9%,var(--card)),var(--card));margin-top:16px;font-size:13.5px}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--c);
+background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.PASS{--c:var(--pass)}.PASS_QUICK,.HELD{--c:var(--held)}.FAIL,.REJECTED{--c:var(--fail)}.pos{color:var(--pass)}.neg{color:var(--fail)}
+.v-PASS{fill:var(--pass)}.v-PASS_QUICK{fill:#a3e635}.v-HELD{fill:var(--held)}.v-FAIL{fill:var(--fail);opacity:.85}.v-REJECTED{fill:var(--bar)}
+/* charts */
+svg.chart{width:100%;height:auto;display:block}.lbl{fill:var(--muted);font-size:9.5px}.lbl.strong{fill:var(--fg);font-weight:600}
+.axis,.zero{stroke:var(--line);stroke-width:1}.bar{fill:var(--bar)}.bar.hit{fill:var(--fail);opacity:.85}
+.real{stroke:var(--accent2);stroke-width:2;stroke-dasharray:none}.realdot{fill:var(--accent2)}
+.line{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}.peak{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.ddband{fill:var(--fail);opacity:.22}.ddpt{fill:var(--fail)}
+svg.spark{width:110px;height:30px}svg.spark polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg.spark.up polyline{stroke:var(--pass)}svg.spark.down polyline{stroke:var(--fail)}
+.funnel{display:grid;gap:7px}.frow{display:grid;grid-template-columns:150px 1fr 34px 82px;gap:8px;align-items:center;font-size:12.5px}
+.ftrack{background:var(--card2);border-radius:6px;height:20px;overflow:hidden}.fbar{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.fbar.last{background:var(--pass)}.fnum{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.fpct{color:var(--muted);font-size:11.5px}
+.usage{display:grid;gap:10px}.urow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 54px;gap:10px;align-items:center}
+.uname{font-size:12.5px;overflow-wrap:anywhere}.uname small{display:block;color:var(--muted);font-size:11px}
+.utrack{display:flex;background:var(--card2);border-radius:6px;height:18px;overflow:hidden}.unum{text-align:right;font-weight:700;font-size:12.5px}
+.useg{display:block;height:100%}.useg.input{background:var(--accent)}.useg.cache_write{background:var(--accent2)}.useg.cache_read{background:var(--bar)}.useg.output{background:var(--pass)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+/* live */
+.tickers{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.tick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;display:grid;gap:2px;transition:border-color .3s}
+.tick .sym{font-weight:700;font-size:13px;display:flex;justify-content:space-between;gap:6px}.tick .sym em{font-style:normal;color:var(--muted);font-weight:500;font-size:11px}
+.tick .px{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tick .chg{font-size:12.5px;font-variant-numeric:tabular-nums}.tick svg{width:100%;height:34px;margin-top:3px}
+.tick.up .px{animation:flashup .6s}.tick.down .px{animation:flashdn .6s}
+@keyframes flashup{from{color:var(--pass)}}@keyframes flashdn{from{color:var(--fail)}}
+.tick svg polyline{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+/* tables */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:13px;width:100%}
+table.plain th,table.plain td,table.acct th,table.acct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.plain th:first-child,table.plain td:first-child,table.acct th:first-child,table.acct td:first-child{text-align:left}
+table th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.acct td.l,.acct th.l{text-align:left}
+.est{font-size:10.5px;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:0 4px;margin-left:4px;font-weight:500}
+.heatwrap{overflow-x:auto}.heat{width:auto;font-size:11.5px}.heat th,.heat td{padding:3px 6px;border:1px solid var(--bg);text-align:center;font-variant-numeric:tabular-nums}
+.heat td{background:color-mix(in srgb,var(--accent) calc(var(--a)*100%),var(--card2))}.heat td.na{color:var(--muted);background:var(--card2)}
+.heat td.best{outline:2px solid var(--held);outline-offset:-2px}.heat td.sel{outline:2px solid var(--pass);outline-offset:-2px;font-weight:700}.heat td.best.sel{outline:2px double var(--pass)}
+.heat caption{caption-side:top;text-align:left;color:var(--muted);font-size:11.5px;padding-bottom:6px}
+.key{font-weight:700}.key.best{color:var(--held)}.key.sel{color:var(--pass)}
+/* strategies */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border-radius:99px;padding:4px 12px;font-size:12.5px}.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.toolbar .sp{flex:1}
+details.strat{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+details.strat[open]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+details.strat>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+details.strat>summary::-webkit-details-marker{display:none}
+details.strat>summary:before{content:"\25B8";color:var(--muted);transition:transform .15s}details.strat[open]>summary:before{transform:rotate(90deg)}
+.sname{font-weight:600;min-width:0;overflow-wrap:anywhere;flex:1 1 180px}.smeta{flex:1 0 100%;padding-left:22px;color:var(--muted);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pips{display:inline-flex;gap:3px}.pip{width:16px;height:6px;border-radius:3px;background:var(--line)}.pip.ok{background:var(--pass)}.pip.no{background:var(--fail)}
+.body{padding:2px 16px 16px;border-top:1px solid var(--line)}.body p{margin:10px 0 4px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin-top:12px}
+.gate{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg2);min-width:0}.gate.ok{border-top:3px solid var(--pass)}.gate.no{border-top:3px solid var(--fail)}
+.gate .gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+ul.reasons{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}
+.brief p{margin:4px 0}.brief ul{margin:4px 0;padding-left:20px}
+.empty{color:var(--muted);padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.hidden{display:none!important}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+@media (max-width:560px){main{padding:14px 12px 56px}h1{font-size:21px}.frow{grid-template-columns:108px 1fr 26px}.fpct{display:none}
+.kpi b{font-size:22px}.urow{grid-template-columns:1fr 50px}.urow .uname{grid-column:1/3}.urow .utrack{grid-column:1}}
+@media (max-width:560px){.hm{display:none}table.acct th,table.acct td{white-space:normal;padding:6px 4px;font-size:11.5px}.acct .est{display:block;border:0;padding:0;margin:0}}
+@media print{body{background:#fff}.statusbar button{display:none}}
+.heatcap{color:var(--muted);font-size:11.5px;padding-bottom:6px}
+</style>
+</head>
+<body><main>
+
+<header class="top">
+  <div>
+    <h1>Strategy Research Desk</h1>
+    <div class="sub">Built 2026-11-27 01:07 UTC &middot; the lab computes every number; models only plan and explain</div>
+  </div>
+  <div class="statusbar">
+    <span class="pill" id="conn" title="Binance USD-M public market data, read-only"><i class="dot" id="conn-dot"></i><span id="conn-text">prices need JS</span></span>
+    <span class="pill">updated <b class="mono" id="last-upd">-</b></span>
+    <button type="button" id="theme" aria-label="Toggle light or dark theme">Theme</button>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Summary">
+  <div class="kpi"><span>Ideas</span><b>8</b><small>20 tested across 3 nights</small></div>
+  <div class="kpi k-pass"><span>Passed all 4 gates</span><b>0</b><small>0% all-time pass rate</small></div>
+  <div class="kpi k-fail"><span>Failed</span><b>8</b><small>0 rejected before testing</small></div>
+  
+  <div class="kpi k-acc"><span>Paper accounts</span><b>0</b><small>0 active</small></div>
+  <div class="kpi"><span>Tokens (logged nights)</span><b class="mono">0.1M</b><small>$1.12 API-equivalent</small></div>
+</section>
+
+<div class="card notice"><b>Read this first.</b> Backtests charge a flat fee + slippage per side. Funding payments, order-book depth and intrabar liquidation are <b>not</b> modeled. Gates score with position &times; next-bar log return; reported P&amp;L compounds simple returns. Passing all four gates earns a strategy a <b>paper</b> account, nothing more.</div>
+
+<h2>Morning brief</h2><div class="card brief"><h4>Survivors</h4><p>None tonight. Eight strategies were tested and none passed all 4 gates.</p><h4>Rejections</h4><ul><li><b>DOGE liquidation-spike fade (1h):</b> the most instructive failure. It passed gate 1 (smoothed profit factor 1.12, 392 trades) and gate 2 (p-value 0.001). It failed gate 3: walk-forward lost 30.0%, profit factor 0.925, over 2.4 years. The edge did not hold on unseen data.</li><li><b>BTC US cash-open long window (gate 1):</b> lost across the whole grid, with smoothed profit factor 0.884 against a 1.1 minimum. The full-sample result was -81.9%. Fees and slippage were about 205% of capital.</li><li><b>DOGE daily breakout long (gate 1):</b> only 17 trades (minimum 30). The +2,331% return rests on a few big rallies and came with a 57% drawdown.</li><li><b>AVAX downtrend rally short (gate 1):</b> only 8 trades. Profit factor 1.31 looks good, but 8 trades is too few to trust.</li><li><b>Plateau profit factor below 1.1 (gate 1):</b> ETH capitulation buyback (0.938) and ZEC compression breakout long (0.940).</li><li><b>Too few trades (gate 1):</b> SOL squeeze break (20 trades) and ETH uptrend dip buy (8 trades).</li></ul><h4>Paper accounts</h4><p>There are no paper accounts, so there is no P&amp;L to report. The risk officer had nothing to assess and flagged nothing. Limits are unchanged: 1x leverage, 3% daily loss, 15% drawdown, 3 open positions, live trading disabled.</p><h4>One decision for you</h4><p>Should we loosen the 30-trade minimum for the slow strategies (daily and 4h), or keep it and widen their data and parameter grids instead?</p><ul><li><b>Loosen:</b> more candidates reach the later gates. But AVAX (8 trades) and DOGE daily (17 trades) would be judged on thin evidence.</li><li><b>Keep:</b> it protects against noise, but slow strategies may never qualify.</li></ul></div>
+
+<h2>Live market <span class="muted" style="text-transform:none;letter-spacing:0">&middot; Binance USD-M futures, public data</span></h2>
+
+<div class="tickers" id="tickers">
+
+  <div class="tick" data-sym="AVAXUSDT"><div class="sym">AVAX<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="BTCUSDT"><div class="sym">BTC<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="DOGEUSDT"><div class="sym">DOGE<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="ETHUSDT"><div class="sym">ETH<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="SOLUSDT"><div class="sym">SOL<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+  <div class="tick" data-sym="ZECUSDT"><div class="sym">ZEC<em>tested tonight</em></div>
+    <div class="px mono" data-f="px">-</div><div class="chg mono muted" data-f="chg">24h -</div><svg viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><polyline points=""/></svg></div>
+
+</div>
+<noscript><p class="muted small">Live prices need JavaScript and a network connection. Everything else on this page is static.</p></noscript>
+
+
+<h2>Paper accounts</h2>
+<div class="empty">No strategy has earned a paper account yet. That is the expected state while the gates are doing their job.</div>
+
+
+
+<h2>Research funnel</h2>
+<div class="grid">
+  <div class="card"><h3>Where ideas die</h3><p class="cap">Ideas in this report, surviving each gate in turn.</p><div class="funnel" role="img" aria-label="research funnel"><div class="frow"><span class="fname">Ideas proposed</span><span class="ftrack"><span class="fbar s0" style="width:100.0%"></span></span><span class="fnum">8</span><span class="fpct"></span></div><div class="frow"><span class="fname">Tested</span><span class="ftrack"><span class="fbar s1" style="width:100.0%"></span></span><span class="fnum">8</span><span class="fpct">100% of prev</span></div><div class="frow"><span class="fname">Gate 1 in-sample</span><span class="ftrack"><span class="fbar s2" style="width:12.5%"></span></span><span class="fnum">1</span><span class="fpct">12% of prev</span></div><div class="frow"><span class="fname">Gate 2 permutation</span><span class="ftrack"><span class="fbar s3" style="width:12.5%"></span></span><span class="fnum">1</span><span class="fpct">100% of prev</span></div><div class="frow"><span class="fname">Gate 3 walk-forward</span><span class="ftrack"><span class="fbar s4" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct">0% of prev</span></div><div class="frow"><span class="fname">Gate 4 WF permutation</span><span class="ftrack"><span class="fbar s5" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div><div class="frow"><span class="fname">Paper account</span><span class="ftrack"><span class="fbar s6 last" style="width:0.0%"></span></span><span class="fnum">0</span><span class="fpct"></span></div></div></div>
+  <div class="card"><h3>Gate by gate</h3><p class="cap">How many ideas reached each gate and what share passed.</p>
+    <div class="scroll"><table class="plain"><tr><th>Gate</th><th>Reached</th><th>Passed</th><th>Pass rate</th></tr>
+    
+    
+    <tr><td>1 In-sample</td><td class="mono">8</td><td class="mono">1</td><td class="mono">12%</td></tr>
+    
+    
+    <tr><td>2 Permutation</td><td class="mono">1</td><td class="mono">1</td><td class="mono">100%</td></tr>
+    
+    
+    <tr><td>3 Walk-forward</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0%</td></tr>
+    
+    
+    <tr><td>4 WF permutation</td><td class="mono">0</td><td class="mono">0</td><td class="mono">-</td></tr>
+    </table></div>
+    <p class="cap" style="margin-top:10px">Median gate-2 p-value tonight: <b class="mono">0.001</b> (a flat spread near 0.5 is what random strategies look like).</p>
+  </div>
+</div>
+
+<h2>History across nights</h2>
+<div class="grid">
+  <div class="card"><h3>Ideas tested per night</h3><p class="cap">Stacked by verdict; pass rate under each bar.</p><svg viewBox="0 0 520 190" class="chart nights" role="img" aria-label="ideas tested per night"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><text x="24" y="26" class="lbl" text-anchor="end">8</text><text x="24" y="160" class="lbl" text-anchor="end">0</text><rect x="84.7" y="55.5" width="48.0" height="100.5" class="v-FAIL"><title>2026-11-25 FAIL: 6</title></rect><text x="108.7" y="50.5" class="lbl strong" text-anchor="middle">6</text><text x="108.7" y="170" class="lbl" text-anchor="middle">11-25</text><text x="108.7" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="246.0" y="55.5" width="48.0" height="100.5" class="v-FAIL"><title>2026-11-26 FAIL: 6</title></rect><text x="270.0" y="50.5" class="lbl strong" text-anchor="middle">6</text><text x="270.0" y="170" class="lbl" text-anchor="middle">11-26</text><text x="270.0" y="184" class="lbl " text-anchor="middle">0% pass</text><rect x="407.3" y="22.0" width="48.0" height="134.0" class="v-FAIL"><title>2026-11-27 FAIL: 8</title></rect><text x="431.3" y="17.0" class="lbl strong" text-anchor="middle">8</text><text x="431.3" y="170" class="lbl" text-anchor="middle">11-27</text><text x="431.3" y="184" class="lbl " text-anchor="middle">0% pass</text></svg>
+    <div class="legend"><span><i class="useg" style="background:var(--pass)"></i>PASS</span><span><i class="useg" style="background:var(--held)"></i>HELD</span><span><i class="useg" style="background:var(--fail)"></i>FAIL</span><span><i class="useg" style="background:var(--bar)"></i>REJECTED</span></div></div>
+  <div class="card"><h3>Gate 2 p-values, all stored tests</h3><p class="cap">20 stored results. Honest noise is flat; a pile in the first bin is the real edge (or overfitting you should distrust).</p><svg viewBox="0 0 520 190" class="chart pdist" role="img" aria-label="p-value distribution"><line x1="28" x2="512" y1="156" y2="156" class="axis"/><rect x="29.0" y="22.0" width="46.4" height="134.0" rx="2" class="bar hit"><title>p 0.0-0.1: 4</title></rect><text x="52.2" y="18.0" class="lbl" text-anchor="middle">4</text><text x="28.0" y="172" class="lbl" text-anchor="middle">0.0</text><rect x="77.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.1-0.2: 0</title></rect><text x="76.4" y="172" class="lbl" text-anchor="middle">0.1</text><rect x="125.8" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.2-0.3: 0</title></rect><text x="124.8" y="172" class="lbl" text-anchor="middle">0.2</text><rect x="174.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.3-0.4: 0</title></rect><text x="173.2" y="172" class="lbl" text-anchor="middle">0.3</text><rect x="222.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.4-0.5: 0</title></rect><text x="221.6" y="172" class="lbl" text-anchor="middle">0.4</text><rect x="271.0" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.5-0.6: 0</title></rect><text x="270.0" y="172" class="lbl" text-anchor="middle">0.5</text><rect x="319.4" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.6-0.7: 0</title></rect><text x="318.4" y="172" class="lbl" text-anchor="middle">0.6</text><rect x="367.8" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.7-0.8: 0</title></rect><text x="366.8" y="172" class="lbl" text-anchor="middle">0.7</text><rect x="416.2" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.8-0.9: 0</title></rect><text x="415.2" y="172" class="lbl" text-anchor="middle">0.8</text><rect x="464.6" y="156.0" width="46.4" height="0.0" rx="2" class="bar"><title>p 0.9-1.0: 0</title></rect><text x="463.6" y="172" class="lbl" text-anchor="middle">0.9</text><line x1="52.2" x2="52.2" y1="14" y2="156" class="real"/><text x="56.2" y="21" class="lbl strong">limit 0.05</text><text x="512" y="186" class="lbl" text-anchor="end">gate 2 p-value · 4 tests</text></svg></div>
+  
+</div>
+
+<h2>Strategies</h2>
+<div class="toolbar" id="toolbar">
+  <button type="button" class="chip" data-filter="ALL" aria-pressed="true">All <span class="muted">8</span></button><button type="button" class="chip" data-filter="FAIL" aria-pressed="false">Fail <span class="muted">8</span></button>
+  <span class="sp"></span>
+  <label class="muted small">Sort <select id="sort"><option value="verdict">Verdict</option><option value="gates">Gates passed</option><option value="p2">Gate 2 p-value</option><option value="name">Name</option><option value="symbol">Symbol</option></select></label>
+  <button type="button" id="toggle-all">Expand all</button>
+</div>
+<div id="strats">
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="btc us cash-open long window" data-symbol="BTCUSDT" data-ord="0">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">BTC US cash-open long window</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>BTCUSDT &middot; 1h</span><span>session_bias</span><span>long_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>c7909773bfbc6e0a</code></p>
+    <p><b>Edge:</b> Since spot ETFs launched, a lot of US money (ETF creations, US prop and macro desks, basis traders resetting hedges) hits BTC around the 13:30-14:30 UTC equity cash open, so price may drift up in a short window after it.</p><p><b>Who loses:</b> Market makers and Asia/Europe-session holders who sell inventory into that predictable bid at pre-open prices, then buy back higher once US demand has gone through.</p>
+    
+    <p><b>Validator:</b> Gate 1 (in-sample plateau) killed it. Buying BTC from 13:00 to 17:00 UTC lost money across every parameter setting tested: the smoothed profit factor was 0.884 against a minimum of 1.1. The full-sample result was -81.9% with an -86.8% drawdown over 1,461 trades. The plateau ratio of 0.99 shows the whole grid lost money about equally, so this is no real edge and not bad luck with one setting. Fees and slippage of about 205% of capital made a weak signal clearly unprofitable.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;start_hour&#39;: 13, &#39;length_hours&#39;: 4} &rarr; <span class="mono">0.895</span></div>
+      <div class="small">plateau pick {&#39;start_hour&#39;: 13, &#39;length_hours&#39;: 4} &rarr; <span class="mono">0.884</span> (ratio 0.99)</div>
+      <div class="muted small">return -81.9% &middot; DD -86.8% &middot; Sharpe -1.41 &middot; 1461 trades &middot; win 43.8%</div>
+      <div style="margin-top:8px"><div class="heatcap">start_hour &darr; &times; length_hours &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>2</th><th>3</th><th>4</th></tr><tr><th>13</th><td style="--a:0.14" class="">0.78</td><td style="--a:0.69" class="">0.86</td><td style="--a:0.90" class="best sel">0.89</td></tr><tr><th>14</th><td style="--a:0.10" class="">0.77</td><td style="--a:0.52" class="">0.83</td><td style="--a:0.70" class="">0.86</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.884 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="2" data-p2="0.000999000999000999" data-name="doge liquidation-spike fade" data-symbol="DOGEUSDT" data-ord="1">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">DOGE liquidation-spike fade</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip ok"></i><i class="pip ok"></i><i class="pip no"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>DOGEUSDT &middot; 1h</span><span>volume_shock_fade</span><span>long_short</span>
+      <span class="mono">p2 0.001</span>
+      <span class="mono">WF -30.0%</span></span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>3567abe96bcae7eb</code></p>
+    <p><b>Edge:</b> Very high-volume DOGE bars are mostly cascades of forced liquidations and stop-outs that push price past fair value, and price partly comes back once that forced flow is used up.</p><p><b>Who loses:</b> Over-leveraged retail perp traders whose positions get liquidated at the extreme of the spike, plus breakout chasers who buy or sell at the top or bottom of the shock bar.</p>
+    
+    <p><b>Validator:</b> Gate 3 (walk-forward) killed it. In-sample it looked real: it passed the plateau gate with a smoothed profit factor of 1.12 over 392 trades, and gate 2 gave a p-value of 0.001. But over 2.4 years of walk-forward testing it lost 30% with a profit factor of 0.925 and a 57% drawdown. The parameters changed only 5 times in 29 re-optimizations, so unstable settings weren&#39;t the problem. The edge simply didn&#39;t hold on data it hadn&#39;t seen.</p>
+    
+    <div class="gates">
+    
+    <div class="gate ok">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag PASS">pass</span></div>
+      <div class="small">best {&#39;vol_lookback&#39;: 20, &#39;vol_mult&#39;: 5.0, &#39;hold&#39;: 3} &rarr; <span class="mono">1.185</span></div>
+      <div class="small">plateau pick {&#39;vol_lookback&#39;: 20, &#39;vol_mult&#39;: 5.0, &#39;hold&#39;: 3} &rarr; <span class="mono">1.119</span> (ratio 0.94)</div>
+      <div class="muted small">return 144.2% &middot; DD -31.8% &middot; Sharpe 0.59 &middot; 392 trades &middot; win 56.9%</div>
+      <div style="margin-top:8px"><div class="heatcap">vol_lookback &darr; &times; vol_mult &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>3.0</th><th>3.5</th><th>4.0</th><th>4.5</th><th>5.0</th></tr><tr><th>20</th><td style="--a:0.19" class="">0.97</td><td style="--a:0.50" class="">1.06</td><td style="--a:0.52" class="">1.07</td><td style="--a:0.78" class="">1.15</td><td style="--a:0.90" class="best sel">1.19</td></tr><tr><th>50</th><td style="--a:0.21" class="">0.98</td><td style="--a:0.17" class="">0.96</td><td style="--a:0.27" class="">1.00</td><td style="--a:0.52" class="">1.07</td><td style="--a:0.74" class="">1.14</td></tr><tr><th>100</th><td style="--a:0.14" class="">0.96</td><td style="--a:0.14" class="">0.96</td><td style="--a:0.40" class="">1.03</td><td style="--a:0.10" class="">0.94</td><td style="--a:0.44" class="">1.05</td></tr></table></div></div>
+      </div>
+    <div class="gate ok">
+      <div class="gh"><b>2 &middot; Permutation</b><span class="small mono">p = 0.0010 &middot; 1000 shuffles</span></div>
+      <svg viewBox="0 0 360 150" class="chart hist" role="img" aria-label="permutation histogram, real score 1.185 · p=0.0010"><rect x="8.5" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="20.8" y="121.8" width="11.3" height="2.2" rx="1.5" class="bar"><title>3 shuffles</title></rect><rect x="33.1" y="114.6" width="11.3" height="9.4" rx="1.5" class="bar"><title>13 shuffles</title></rect><rect x="45.4" y="113.2" width="11.3" height="10.8" rx="1.5" class="bar"><title>15 shuffles</title></rect><rect x="57.6" y="98.8" width="11.3" height="25.2" rx="1.5" class="bar"><title>35 shuffles</title></rect><rect x="69.9" y="72.8" width="11.3" height="51.2" rx="1.5" class="bar"><title>71 shuffles</title></rect><rect x="82.2" y="42.5" width="11.3" height="81.5" rx="1.5" class="bar"><title>113 shuffles</title></rect><rect x="94.5" y="44.7" width="11.3" height="79.3" rx="1.5" class="bar"><title>110 shuffles</title></rect><rect x="106.8" y="18.0" width="11.3" height="106.0" rx="1.5" class="bar"><title>147 shuffles</title></rect><rect x="119.1" y="36.7" width="11.3" height="87.3" rx="1.5" class="bar"><title>121 shuffles</title></rect><rect x="131.4" y="51.2" width="11.3" height="72.8" rx="1.5" class="bar"><title>101 shuffles</title></rect><rect x="143.6" y="51.2" width="11.3" height="72.8" rx="1.5" class="bar"><title>101 shuffles</title></rect><rect x="155.9" y="82.9" width="11.3" height="41.1" rx="1.5" class="bar"><title>57 shuffles</title></rect><rect x="168.2" y="98.8" width="11.3" height="25.2" rx="1.5" class="bar"><title>35 shuffles</title></rect><rect x="180.5" y="100.9" width="11.3" height="23.1" rx="1.5" class="bar"><title>32 shuffles</title></rect><rect x="192.8" y="113.2" width="11.3" height="10.8" rx="1.5" class="bar"><title>15 shuffles</title></rect><rect x="205.1" y="113.2" width="11.3" height="10.8" rx="1.5" class="bar"><title>15 shuffles</title></rect><rect x="217.4" y="120.4" width="11.3" height="3.6" rx="1.5" class="bar"><title>5 shuffles</title></rect><rect x="229.6" y="121.1" width="11.3" height="2.9" rx="1.5" class="bar"><title>4 shuffles</title></rect><rect x="241.9" y="121.1" width="11.3" height="2.9" rx="1.5" class="bar"><title>4 shuffles</title></rect><rect x="254.2" y="122.6" width="11.3" height="1.4" rx="1.5" class="bar"><title>2 shuffles</title></rect><rect x="266.5" y="123.3" width="11.3" height="0.7" rx="1.5" class="bar"><title>1 shuffles</title></rect><rect x="278.8" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="291.1" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="303.4" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="315.6" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar"><title>0 shuffles</title></rect><rect x="327.9" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><rect x="340.2" y="124.0" width="11.3" height="0.0" rx="1.5" class="bar hit"><title>0 shuffles</title></rect><line x1="8" x2="352" y1="124" y2="124" class="axis"/><text x="8" y="142" class="lbl">0.918</text><text x="352" y="142" class="lbl" text-anchor="end">1.19</text><text x="180.0" y="142" class="lbl" text-anchor="middle">shuffled-data score</text><line x1="339.3" x2="339.3" y1="12" y2="124" class="real"/><circle cx="339.3" cy="12" r="3" class="realdot"/><text x="334.3" y="22" class="lbl strong" text-anchor="end">real 1.185 · p=0.0010</text></svg>
+      </div>
+    <div class="gate no">
+      <div class="gh"><b>3 &middot; Walk-forward</b><span class="small mono">2.4y OOS</span></div>
+      <div class="small">objective <span class="mono">0.925</span> &middot; return -30.0% &middot; DD -57.0%</div>
+      <div class="muted small">29 re-optimizations, params changed 5&times;, last {&#39;vol_lookback&#39;: 100, &#39;vol_mult&#39;: 5.0, &#39;hold&#39;: 12}</div><svg viewBox="0 0 360 150" class="chart eq" role="img" aria-label="walk-forward equity, final x0.70, max drawdown -54.5%"><line x1="8" x2="352" y1="44.7" y2="44.7" class="zero"/><polygon points="8.0,44.7 9.1,39.5 10.3,39.5 11.4,39.5 12.6,26.0 13.7,25.7 14.8,25.7 16.0,23.0 17.1,23.0 18.3,23.0 19.4,23.0 20.5,23.0 21.7,23.0 22.8,23.0 23.9,23.0 25.1,23.0 26.2,19.8 27.4,19.8 28.5,19.8 29.6,19.8 30.8,18.6 31.9,18.6 33.1,18.6 34.2,18.6 35.3,18.6 36.5,18.6 37.6,18.6 38.8,18.6 39.9,18.6 41.0,18.6 42.2,18.6 43.3,18.6 44.5,18.6 45.6,18.6 46.7,17.4 47.9,17.4 49.0,17.4 50.1,17.4 51.3,16.0 52.4,13.6 53.6,13.6 54.7,13.1 55.8,13.1 57.0,13.1 58.1,13.1 59.3,13.1 60.4,13.1 61.5,13.1 62.7,10.0 63.8,10.0 65.0,10.0 66.1,10.0 67.2,10.0 68.4,10.0 69.5,10.0 70.6,10.0 71.8,10.0 72.9,10.0 74.1,10.0 75.2,10.0 76.3,10.0 77.5,10.0 78.6,10.0 79.8,10.0 80.9,10.0 82.0,10.0 83.2,10.0 84.3,10.0 85.5,10.0 86.6,10.0 87.7,10.0 88.9,10.0 90.0,10.0 91.2,10.0 92.3,10.0 93.4,10.0 94.6,10.0 95.7,10.0 96.8,10.0 98.0,10.0 99.1,10.0 100.3,10.0 101.4,10.0 102.5,10.0 103.7,10.0 104.8,10.0 106.0,10.0 107.1,10.0 108.2,10.0 109.4,10.0 110.5,10.0 111.7,10.0 112.8,10.0 113.9,10.0 115.1,10.0 116.2,10.0 117.4,10.0 118.5,10.0 119.6,10.0 120.8,10.0 121.9,10.0 123.0,10.0 124.2,10.0 125.3,10.0 126.5,10.0 127.6,10.0 128.7,10.0 129.9,10.0 131.0,10.0 132.2,10.0 133.3,10.0 134.4,10.0 135.6,10.0 136.7,10.0 137.9,10.0 139.0,10.0 140.1,10.0 141.3,10.0 142.4,10.0 143.5,10.0 144.7,10.0 145.8,10.0 147.0,10.0 148.1,10.0 149.2,10.0 150.4,10.0 151.5,10.0 152.7,10.0 153.8,10.0 154.9,10.0 156.1,10.0 157.2,10.0 158.4,10.0 159.5,10.0 160.6,10.0 161.8,10.0 162.9,10.0 164.1,10.0 165.2,10.0 166.3,10.0 167.5,10.0 168.6,10.0 169.7,10.0 170.9,10.0 172.0,10.0 173.2,10.0 174.3,10.0 175.4,10.0 176.6,10.0 177.7,10.0 178.9,10.0 180.0,10.0 181.1,10.0 182.3,10.0 183.4,10.0 184.6,10.0 185.7,10.0 186.8,10.0 188.0,10.0 189.1,10.0 190.3,10.0 191.4,10.0 192.5,10.0 193.7,10.0 194.8,10.0 195.9,10.0 197.1,10.0 198.2,10.0 199.4,10.0 200.5,10.0 201.6,10.0 202.8,10.0 203.9,10.0 205.1,10.0 206.2,10.0 207.3,10.0 208.5,10.0 209.6,10.0 210.8,10.0 211.9,10.0 213.0,10.0 214.2,10.0 215.3,10.0 216.5,10.0 217.6,10.0 218.7,10.0 219.9,10.0 221.0,10.0 222.1,10.0 223.3,10.0 224.4,10.0 225.6,10.0 226.7,10.0 227.8,10.0 229.0,10.0 230.1,10.0 231.3,10.0 232.4,10.0 233.5,10.0 234.7,10.0 235.8,10.0 237.0,10.0 238.1,10.0 239.2,10.0 240.4,10.0 241.5,10.0 242.6,10.0 243.8,10.0 244.9,10.0 246.1,10.0 247.2,10.0 248.3,10.0 249.5,10.0 250.6,10.0 251.8,10.0 252.9,10.0 254.0,10.0 255.2,10.0 256.3,10.0 257.5,10.0 258.6,10.0 259.7,10.0 260.9,10.0 262.0,10.0 263.2,10.0 264.3,10.0 265.4,10.0 266.6,10.0 267.7,10.0 268.8,10.0 270.0,10.0 271.1,10.0 272.3,10.0 273.4,10.0 274.5,10.0 275.7,10.0 276.8,10.0 278.0,10.0 279.1,10.0 280.2,10.0 281.4,10.0 282.5,10.0 283.7,10.0 284.8,10.0 285.9,10.0 287.1,10.0 288.2,10.0 289.4,10.0 290.5,10.0 291.6,10.0 292.8,10.0 293.9,10.0 295.0,10.0 296.2,10.0 297.3,10.0 298.5,10.0 299.6,10.0 300.7,10.0 301.9,10.0 303.0,10.0 304.2,10.0 305.3,10.0 306.4,10.0 307.6,10.0 308.7,10.0 309.9,10.0 311.0,10.0 312.1,10.0 313.3,10.0 314.4,10.0 315.5,10.0 316.7,10.0 317.8,10.0 319.0,10.0 320.1,10.0 321.2,10.0 322.4,10.0 323.5,10.0 324.7,10.0 325.8,10.0 326.9,10.0 328.1,10.0 329.2,10.0 330.4,10.0 331.5,10.0 332.6,10.0 333.8,10.0 334.9,10.0 336.1,10.0 337.2,10.0 338.3,10.0 339.5,10.0 340.6,10.0 341.7,10.0 342.9,10.0 344.0,10.0 345.2,10.0 346.3,10.0 347.4,10.0 348.6,10.0 349.7,10.0 350.9,10.0 352.0,10.0 352.0,98.2 350.9,105.7 349.7,109.1 348.6,109.1 347.4,113.4 346.3,118.7 345.2,121.9 344.0,121.8 342.9,122.3 341.7,122.3 340.6,123.3 339.5,122.9 338.3,126.2 337.2,126.1 336.1,126.1 334.9,122.4 333.8,128.0 332.6,123.7 331.5,120.4 330.4,120.4 329.2,120.4 328.1,120.4 326.9,118.4 325.8,103.0 324.7,103.0 323.5,101.7 322.4,101.7 321.2,101.7 320.1,100.0 319.0,108.3 317.8,107.4 316.7,109.3 315.5,109.3 314.4,109.3 313.3,105.4 312.1,98.0 311.0,98.0 309.9,103.9 308.7,103.9 307.6,103.9 306.4,103.9 305.3,107.7 304.2,107.7 303.0,107.7 301.9,103.6 300.7,103.6 299.6,103.6 298.5,103.6 297.3,103.4 296.2,103.4 295.0,103.4 293.9,103.4 292.8,107.8 291.6,107.8 290.5,109.7 289.4,107.5 288.2,107.5 287.1,107.5 285.9,110.5 284.8,110.5 283.7,110.5 282.5,110.5 281.4,102.7 280.2,103.6 279.1,102.8 278.0,108.0 276.8,108.0 275.7,108.0 274.5,108.0 273.4,106.9 272.3,110.4 271.1,107.9 270.0,107.8 268.8,117.0 267.7,105.2 266.6,105.2 265.4,105.2 264.3,105.2 263.2,105.2 262.0,100.3 260.9,100.3 259.7,101.1 258.6,101.1 257.5,101.1 256.3,105.5 255.2,105.5 254.0,102.7 252.9,102.7 251.8,102.7 250.6,102.7 249.5,102.7 248.3,112.4 247.2,112.4 246.1,112.4 244.9,118.3 243.8,118.0 242.6,125.3 241.5,125.3 240.4,125.3 239.2,125.3 238.1,125.3 237.0,125.3 235.8,123.9 234.7,123.9 233.5,120.9 232.4,118.2 231.3,118.2 230.1,118.2 229.0,118.8 227.8,113.6 226.7,115.7 225.6,115.7 224.4,115.7 223.3,118.3 222.1,110.3 221.0,103.7 219.9,103.7 218.7,103.4 217.6,103.4 216.5,105.7 215.3,99.8 214.2,98.4 213.0,99.8 211.9,97.2 210.8,97.2 209.6,94.1 208.5,92.7 207.3,92.7 206.2,92.7 205.1,92.1 203.9,92.1 202.8,92.1 201.6,92.1 200.5,92.1 199.4,92.1 198.2,84.0 197.1,84.0 195.9,82.6 194.8,82.6 193.7,82.6 192.5,82.6 191.4,82.6 190.3,82.6 189.1,50.4 188.0,50.4 186.8,50.4 185.7,50.4 184.6,50.4 183.4,50.4 182.3,50.4 181.1,42.7 180.0,42.7 178.9,42.7 177.7,46.4 176.6,49.5 175.4,43.1 174.3,46.3 173.2,46.3 172.0,46.3 170.9,46.3 169.7,39.5 168.6,35.1 167.5,35.1 166.3,33.1 165.2,33.1 164.1,33.1 162.9,33.1 161.8,33.1 160.6,33.1 159.5,33.1 158.4,33.1 157.2,31.6 156.1,31.6 154.9,31.6 153.8,31.6 152.7,31.6 151.5,32.4 150.4,34.3 149.2,34.9 148.1,35.2 147.0,35.2 145.8,35.2 144.7,36.1 143.5,36.1 142.4,36.1 141.3,36.9 140.1,38.0 139.0,38.0 137.9,29.2 136.7,29.2 135.6,29.2 134.4,29.2 133.3,29.2 132.2,29.2 131.0,29.2 129.9,29.2 128.7,29.2 127.6,29.2 126.5,29.2 125.3,29.2 124.2,29.2 123.0,29.2 121.9,29.2 120.8,29.2 119.6,29.2 118.5,29.2 117.4,29.2 116.2,29.2 115.1,35.4 113.9,35.4 112.8,37.8 111.7,37.8 110.5,37.8 109.4,36.7 108.2,36.7 107.1,36.7 106.0,36.7 104.8,36.7 103.7,37.3 102.5,37.3 101.4,37.3 100.3,22.8 99.1,17.3 98.0,19.6 96.8,15.9 95.7,15.9 94.6,15.9 93.4,19.0 92.3,19.0 91.2,19.0 90.0,18.7 88.9,18.7 87.7,18.9 86.6,14.7 85.5,14.7 84.3,20.1 83.2,21.0 82.0,18.9 80.9,18.9 79.8,15.2 78.6,15.2 77.5,11.8 76.3,11.8 75.2,11.8 74.1,11.8 72.9,11.8 71.8,10.7 70.6,10.7 69.5,10.7 68.4,10.0 67.2,10.0 66.1,10.0 65.0,10.0 63.8,10.0 62.7,10.0 61.5,13.1 60.4,13.1 59.3,13.1 58.1,13.1 57.0,13.1 55.8,13.1 54.7,13.1 53.6,13.6 52.4,13.6 51.3,16.0 50.1,17.4 49.0,17.4 47.9,17.4 46.7,17.4 45.6,21.1 44.5,21.1 43.3,21.1 42.2,21.1 41.0,21.1 39.9,21.1 38.8,21.2 37.6,21.2 36.5,21.2 35.3,18.9 34.2,18.9 33.1,18.9 31.9,18.6 30.8,18.6 29.6,22.8 28.5,21.8 27.4,21.8 26.2,19.8 25.1,27.1 23.9,24.4 22.8,24.4 21.7,24.1 20.5,24.1 19.4,24.1 18.3,24.1 17.1,23.0 16.0,23.0 14.8,26.3 13.7,25.7 12.6,26.0 11.4,39.5 10.3,39.5 9.1,39.5 8.0,44.7" class="ddband"/><polyline points="8.0,44.7 9.1,39.5 10.3,39.5 11.4,39.5 12.6,26.0 13.7,25.7 14.8,25.7 16.0,23.0 17.1,23.0 18.3,23.0 19.4,23.0 20.5,23.0 21.7,23.0 22.8,23.0 23.9,23.0 25.1,23.0 26.2,19.8 27.4,19.8 28.5,19.8 29.6,19.8 30.8,18.6 31.9,18.6 33.1,18.6 34.2,18.6 35.3,18.6 36.5,18.6 37.6,18.6 38.8,18.6 39.9,18.6 41.0,18.6 42.2,18.6 43.3,18.6 44.5,18.6 45.6,18.6 46.7,17.4 47.9,17.4 49.0,17.4 50.1,17.4 51.3,16.0 52.4,13.6 53.6,13.6 54.7,13.1 55.8,13.1 57.0,13.1 58.1,13.1 59.3,13.1 60.4,13.1 61.5,13.1 62.7,10.0 63.8,10.0 65.0,10.0 66.1,10.0 67.2,10.0 68.4,10.0 69.5,10.0 70.6,10.0 71.8,10.0 72.9,10.0 74.1,10.0 75.2,10.0 76.3,10.0 77.5,10.0 78.6,10.0 79.8,10.0 80.9,10.0 82.0,10.0 83.2,10.0 84.3,10.0 85.5,10.0 86.6,10.0 87.7,10.0 88.9,10.0 90.0,10.0 91.2,10.0 92.3,10.0 93.4,10.0 94.6,10.0 95.7,10.0 96.8,10.0 98.0,10.0 99.1,10.0 100.3,10.0 101.4,10.0 102.5,10.0 103.7,10.0 104.8,10.0 106.0,10.0 107.1,10.0 108.2,10.0 109.4,10.0 110.5,10.0 111.7,10.0 112.8,10.0 113.9,10.0 115.1,10.0 116.2,10.0 117.4,10.0 118.5,10.0 119.6,10.0 120.8,10.0 121.9,10.0 123.0,10.0 124.2,10.0 125.3,10.0 126.5,10.0 127.6,10.0 128.7,10.0 129.9,10.0 131.0,10.0 132.2,10.0 133.3,10.0 134.4,10.0 135.6,10.0 136.7,10.0 137.9,10.0 139.0,10.0 140.1,10.0 141.3,10.0 142.4,10.0 143.5,10.0 144.7,10.0 145.8,10.0 147.0,10.0 148.1,10.0 149.2,10.0 150.4,10.0 151.5,10.0 152.7,10.0 153.8,10.0 154.9,10.0 156.1,10.0 157.2,10.0 158.4,10.0 159.5,10.0 160.6,10.0 161.8,10.0 162.9,10.0 164.1,10.0 165.2,10.0 166.3,10.0 167.5,10.0 168.6,10.0 169.7,10.0 170.9,10.0 172.0,10.0 173.2,10.0 174.3,10.0 175.4,10.0 176.6,10.0 177.7,10.0 178.9,10.0 180.0,10.0 181.1,10.0 182.3,10.0 183.4,10.0 184.6,10.0 185.7,10.0 186.8,10.0 188.0,10.0 189.1,10.0 190.3,10.0 191.4,10.0 192.5,10.0 193.7,10.0 194.8,10.0 195.9,10.0 197.1,10.0 198.2,10.0 199.4,10.0 200.5,10.0 201.6,10.0 202.8,10.0 203.9,10.0 205.1,10.0 206.2,10.0 207.3,10.0 208.5,10.0 209.6,10.0 210.8,10.0 211.9,10.0 213.0,10.0 214.2,10.0 215.3,10.0 216.5,10.0 217.6,10.0 218.7,10.0 219.9,10.0 221.0,10.0 222.1,10.0 223.3,10.0 224.4,10.0 225.6,10.0 226.7,10.0 227.8,10.0 229.0,10.0 230.1,10.0 231.3,10.0 232.4,10.0 233.5,10.0 234.7,10.0 235.8,10.0 237.0,10.0 238.1,10.0 239.2,10.0 240.4,10.0 241.5,10.0 242.6,10.0 243.8,10.0 244.9,10.0 246.1,10.0 247.2,10.0 248.3,10.0 249.5,10.0 250.6,10.0 251.8,10.0 252.9,10.0 254.0,10.0 255.2,10.0 256.3,10.0 257.5,10.0 258.6,10.0 259.7,10.0 260.9,10.0 262.0,10.0 263.2,10.0 264.3,10.0 265.4,10.0 266.6,10.0 267.7,10.0 268.8,10.0 270.0,10.0 271.1,10.0 272.3,10.0 273.4,10.0 274.5,10.0 275.7,10.0 276.8,10.0 278.0,10.0 279.1,10.0 280.2,10.0 281.4,10.0 282.5,10.0 283.7,10.0 284.8,10.0 285.9,10.0 287.1,10.0 288.2,10.0 289.4,10.0 290.5,10.0 291.6,10.0 292.8,10.0 293.9,10.0 295.0,10.0 296.2,10.0 297.3,10.0 298.5,10.0 299.6,10.0 300.7,10.0 301.9,10.0 303.0,10.0 304.2,10.0 305.3,10.0 306.4,10.0 307.6,10.0 308.7,10.0 309.9,10.0 311.0,10.0 312.1,10.0 313.3,10.0 314.4,10.0 315.5,10.0 316.7,10.0 317.8,10.0 319.0,10.0 320.1,10.0 321.2,10.0 322.4,10.0 323.5,10.0 324.7,10.0 325.8,10.0 326.9,10.0 328.1,10.0 329.2,10.0 330.4,10.0 331.5,10.0 332.6,10.0 333.8,10.0 334.9,10.0 336.1,10.0 337.2,10.0 338.3,10.0 339.5,10.0 340.6,10.0 341.7,10.0 342.9,10.0 344.0,10.0 345.2,10.0 346.3,10.0 347.4,10.0 348.6,10.0 349.7,10.0 350.9,10.0 352.0,10.0" class="peak"/><polyline points="8.0,44.7 9.1,39.5 10.3,39.5 11.4,39.5 12.6,26.0 13.7,25.7 14.8,26.3 16.0,23.0 17.1,23.0 18.3,24.1 19.4,24.1 20.5,24.1 21.7,24.1 22.8,24.4 23.9,24.4 25.1,27.1 26.2,19.8 27.4,21.8 28.5,21.8 29.6,22.8 30.8,18.6 31.9,18.6 33.1,18.9 34.2,18.9 35.3,18.9 36.5,21.2 37.6,21.2 38.8,21.2 39.9,21.1 41.0,21.1 42.2,21.1 43.3,21.1 44.5,21.1 45.6,21.1 46.7,17.4 47.9,17.4 49.0,17.4 50.1,17.4 51.3,16.0 52.4,13.6 53.6,13.6 54.7,13.1 55.8,13.1 57.0,13.1 58.1,13.1 59.3,13.1 60.4,13.1 61.5,13.1 62.7,10.0 63.8,10.0 65.0,10.0 66.1,10.0 67.2,10.0 68.4,10.0 69.5,10.7 70.6,10.7 71.8,10.7 72.9,11.8 74.1,11.8 75.2,11.8 76.3,11.8 77.5,11.8 78.6,15.2 79.8,15.2 80.9,18.9 82.0,18.9 83.2,21.0 84.3,20.1 85.5,14.7 86.6,14.7 87.7,18.9 88.9,18.7 90.0,18.7 91.2,19.0 92.3,19.0 93.4,19.0 94.6,15.9 95.7,15.9 96.8,15.9 98.0,19.6 99.1,17.3 100.3,22.8 101.4,37.3 102.5,37.3 103.7,37.3 104.8,36.7 106.0,36.7 107.1,36.7 108.2,36.7 109.4,36.7 110.5,37.8 111.7,37.8 112.8,37.8 113.9,35.4 115.1,35.4 116.2,29.2 117.4,29.2 118.5,29.2 119.6,29.2 120.8,29.2 121.9,29.2 123.0,29.2 124.2,29.2 125.3,29.2 126.5,29.2 127.6,29.2 128.7,29.2 129.9,29.2 131.0,29.2 132.2,29.2 133.3,29.2 134.4,29.2 135.6,29.2 136.7,29.2 137.9,29.2 139.0,38.0 140.1,38.0 141.3,36.9 142.4,36.1 143.5,36.1 144.7,36.1 145.8,35.2 147.0,35.2 148.1,35.2 149.2,34.9 150.4,34.3 151.5,32.4 152.7,31.6 153.8,31.6 154.9,31.6 156.1,31.6 157.2,31.6 158.4,33.1 159.5,33.1 160.6,33.1 161.8,33.1 162.9,33.1 164.1,33.1 165.2,33.1 166.3,33.1 167.5,35.1 168.6,35.1 169.7,39.5 170.9,46.3 172.0,46.3 173.2,46.3 174.3,46.3 175.4,43.1 176.6,49.5 177.7,46.4 178.9,42.7 180.0,42.7 181.1,42.7 182.3,50.4 183.4,50.4 184.6,50.4 185.7,50.4 186.8,50.4 188.0,50.4 189.1,50.4 190.3,82.6 191.4,82.6 192.5,82.6 193.7,82.6 194.8,82.6 195.9,82.6 197.1,84.0 198.2,84.0 199.4,92.1 200.5,92.1 201.6,92.1 202.8,92.1 203.9,92.1 205.1,92.1 206.2,92.7 207.3,92.7 208.5,92.7 209.6,94.1 210.8,97.2 211.9,97.2 213.0,99.8 214.2,98.4 215.3,99.8 216.5,105.7 217.6,103.4 218.7,103.4 219.9,103.7 221.0,103.7 222.1,110.3 223.3,118.3 224.4,115.7 225.6,115.7 226.7,115.7 227.8,113.6 229.0,118.8 230.1,118.2 231.3,118.2 232.4,118.2 233.5,120.9 234.7,123.9 235.8,123.9 237.0,125.3 238.1,125.3 239.2,125.3 240.4,125.3 241.5,125.3 242.6,125.3 243.8,118.0 244.9,118.3 246.1,112.4 247.2,112.4 248.3,112.4 249.5,102.7 250.6,102.7 251.8,102.7 252.9,102.7 254.0,102.7 255.2,105.5 256.3,105.5 257.5,101.1 258.6,101.1 259.7,101.1 260.9,100.3 262.0,100.3 263.2,105.2 264.3,105.2 265.4,105.2 266.6,105.2 267.7,105.2 268.8,117.0 270.0,107.8 271.1,107.9 272.3,110.4 273.4,106.9 274.5,108.0 275.7,108.0 276.8,108.0 278.0,108.0 279.1,102.8 280.2,103.6 281.4,102.7 282.5,110.5 283.7,110.5 284.8,110.5 285.9,110.5 287.1,107.5 288.2,107.5 289.4,107.5 290.5,109.7 291.6,107.8 292.8,107.8 293.9,103.4 295.0,103.4 296.2,103.4 297.3,103.4 298.5,103.6 299.6,103.6 300.7,103.6 301.9,103.6 303.0,107.7 304.2,107.7 305.3,107.7 306.4,103.9 307.6,103.9 308.7,103.9 309.9,103.9 311.0,98.0 312.1,98.0 313.3,105.4 314.4,109.3 315.5,109.3 316.7,109.3 317.8,107.4 319.0,108.3 320.1,100.0 321.2,101.7 322.4,101.7 323.5,101.7 324.7,103.0 325.8,103.0 326.9,118.4 328.1,120.4 329.2,120.4 330.4,120.4 331.5,120.4 332.6,123.7 333.8,128.0 334.9,122.4 336.1,126.1 337.2,126.1 338.3,126.2 339.5,122.9 340.6,123.3 341.7,122.3 342.9,122.3 344.0,121.8 345.2,121.9 346.3,118.7 347.4,113.4 348.6,109.1 349.7,109.1 350.9,105.7 352.0,98.2" class="line"/><circle cx="333.8" cy="128.0" r="3" class="ddpt"/><text x="8" y="144" class="lbl">start x1.00</text><text x="180.0" y="144" class="lbl" text-anchor="middle">shaded = drawdown, worst -54.5%</text><text x="352" y="144" class="lbl strong" text-anchor="end">end x0.70</text></svg>
+      <ul class="reasons"><li>walk-forward profit_factor 0.925 &lt; 1.05</li><li>walk-forward total return -30.0% &lt;= 0%</li></ul></div>
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth capitulation buyback" data-symbol="ETHUSDT" data-ord="2">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH capitulation buyback</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>ETHUSDT &middot; 1h</span><span>volume_shock_fade</span><span>long_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>1a54df04d9961ebd</code></p>
+    <p><b>Edge:</b> Sell-off bars on extreme volume in ETH are mostly forced long liquidations and panic stop-outs, which sell below fair value, so buying them for a fixed hold captures the rebound.</p><p><b>Who loses:</b> Leveraged longs liquidated at the low of the flush and holders whose stops trigger together, all selling regardless of price.</p>
+    
+    <p><b>Validator:</b> Gate 1 (in-sample plateau) killed it. Long-only fading of volume spikes on ETH 1h reached a smoothed profit factor of only 0.938 against the required 1.1. The full-sample result was -56.9% with an -83% drawdown. The plateau ratio of 0.98 means the losses were consistent across nearby parameters, so there is no edge to find in this grid.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;vol_lookback&#39;: 50, &#39;vol_mult&#39;: 2.5, &#39;hold&#39;: 12} &rarr; <span class="mono">0.962</span></div>
+      <div class="small">plateau pick {&#39;vol_lookback&#39;: 50, &#39;vol_mult&#39;: 2.5, &#39;hold&#39;: 12} &rarr; <span class="mono">0.938</span> (ratio 0.98)</div>
+      <div class="muted small">return -56.9% &middot; DD -83.0% &middot; Sharpe -0.50 &middot; 662 trades &middot; win 52.1%</div>
+      <div style="margin-top:8px"><div class="heatcap">vol_lookback &darr; &times; vol_mult &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>2.5</th><th>3.0</th><th>3.5</th><th>4.0</th><th>5.0</th></tr><tr><th>20</th><td style="--a:0.79" class="">0.94</td><td style="--a:0.84" class="">0.95</td><td style="--a:0.48" class="">0.89</td><td style="--a:0.40" class="">0.88</td><td style="--a:0.28" class="">0.86</td></tr><tr><th>50</th><td style="--a:0.90" class="best sel">0.96</td><td style="--a:0.83" class="">0.95</td><td style="--a:0.43" class="">0.89</td><td style="--a:0.13" class="">0.84</td><td style="--a:0.10" class="">0.83</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.938 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="sol squeeze break" data-symbol="SOLUSDT" data-ord="3">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">SOL squeeze break</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>SOLUSDT &middot; 2h</span><span>squeeze_breakout</span><span>long_short</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>da0d69c304baba7d</code></p>
+    <p><b>Edge:</b> SOL volatility clusters: long quiet stretches build up resting stops and option and short-vol positioning just outside the range, and the eventual break then runs as those stops fire.</p><p><b>Who loses:</b> Range sellers and short-volatility positions (stop orders stacked just outside a tight range) that are forced to chase price once it breaks.</p>
+    
+    <p><b>Validator:</b> Gate 1 killed it on trade count: only 20 trades against a minimum of 30. A volatility-squeeze breakout on SOL 2h with these ratios rarely fires. The trades it did make were slightly unprofitable anyway: profit factor 0.957 and a -7.4% return.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 30, &#39;ratio&#39;: 0.4} &rarr; <span class="mono">1.333</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 20, &#39;ratio&#39;: 0.4} &rarr; <span class="mono">1.142</span> (ratio 0.86)</div>
+      <div class="muted small">return -7.4% &middot; DD -23.4% &middot; Sharpe -0.12 &middot; 20 trades &middot; win 45.0%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; ratio &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th></tr><tr><th>15</th><td style="--a:0.75" class="">1.24</td><td style="--a:0.38" class="">1.00</td><td style="--a:0.32" class="">0.96</td><td style="--a:0.31" class="">0.96</td><td style="--a:0.30" class="">0.95</td></tr><tr><th>20</th><td style="--a:0.37" class="sel">1.00</td><td style="--a:0.41" class="">1.02</td><td style="--a:0.37" class="">1.00</td><td style="--a:0.29" class="">0.95</td><td style="--a:0.28" class="">0.94</td></tr><tr><th>30</th><td style="--a:0.90" class="best">1.33</td><td style="--a:0.56" class="">1.12</td><td style="--a:0.30" class="">0.95</td><td style="--a:0.30" class="">0.95</td><td style="--a:0.33" class="">0.97</td></tr><tr><th>40</th><td style="--a:0.16" class="">0.86</td><td style="--a:0.44" class="">1.04</td><td style="--a:0.41" class="">1.02</td><td style="--a:0.37" class="">1.00</td><td style="--a:0.39" class="">1.01</td></tr><tr><th>50</th><td style="--a:0.10" class="">0.82</td><td style="--a:0.16" class="">0.86</td><td style="--a:0.46" class="">1.05</td><td style="--a:0.43" class="">1.04</td><td style="--a:0.42" class="">1.02</td></tr></table></div></div>
+      <ul class="reasons"><li>only 20 trades (&lt; 30)</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="zec compression breakout long" data-symbol="ZECUSDT" data-ord="4">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ZEC compression breakout long</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>ZECUSDT &middot; 2h</span><span>squeeze_breakout</span><span>long_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>703a95f12b87065f</code></p>
+    <p><b>Edge:</b> ZEC is thinly held and prone to sharp narrative rallies, and its upside breaks out of low-volatility ranges tend to keep going as short-sellers and range traders get squeezed.</p><p><b>Who loses:</b> Shorts and range-fading sellers who sold the top of the quiet range and have to cover into the upside break.</p>
+    
+    <p><b>Validator:</b> Gate 1 (in-sample plateau) killed it. The long-only squeeze breakout on ZEC 2h reached a smoothed profit factor of only 0.940 against the required 1.1. The full-sample result was -69% with a 25% win rate over 76 trades, so the breakouts mostly failed.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 30, &#39;ratio&#39;: 0.8} &rarr; <span class="mono">1.005</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 40, &#39;ratio&#39;: 0.8} &rarr; <span class="mono">0.940</span> (ratio 0.93)</div>
+      <div class="muted small">return -69.3% &middot; DD -71.0% &middot; Sharpe -1.06 &middot; 76 trades &middot; win 25.0%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; ratio &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>0.4</th><th>0.5</th><th>0.6</th><th>0.7</th><th>0.8</th></tr><tr><th>15</th><td style="--a:0.10" class="">0.55</td><td style="--a:0.67" class="">0.87</td><td style="--a:0.56" class="">0.81</td><td style="--a:0.62" class="">0.85</td><td style="--a:0.65" class="">0.86</td></tr><tr><th>20</th><td style="--a:0.20" class="">0.61</td><td style="--a:0.15" class="">0.58</td><td style="--a:0.48" class="">0.77</td><td style="--a:0.71" class="">0.90</td><td style="--a:0.74" class="">0.91</td></tr><tr><th>30</th><td style="--a:0.34" class="">0.69</td><td style="--a:0.45" class="">0.75</td><td style="--a:0.51" class="">0.79</td><td style="--a:0.78" class="">0.94</td><td style="--a:0.90" class="best">1.01</td></tr><tr><th>40</th><td style="--a:0.25" class="">0.64</td><td style="--a:0.42" class="">0.73</td><td style="--a:0.53" class="">0.80</td><td style="--a:0.72" class="">0.90</td><td style="--a:0.66" class="sel">0.87</td></tr><tr><th>50</th><td style="--a:0.33" class="">0.69</td><td style="--a:0.11" class="">0.56</td><td style="--a:0.65" class="">0.86</td><td style="--a:0.80" class="">0.95</td><td style="--a:0.82" class="">0.96</td></tr></table></div></div>
+      <ul class="reasons"><li>plateau profit_factor 0.940 &lt; 1.1</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="eth uptrend dip buy" data-symbol="ETHUSDT" data-ord="5">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">ETH uptrend dip buy</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>ETHUSDT &middot; 4h</span><span>trend_pullback</span><span>long_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>b2d32220b20b9284</code></p>
+    <p><b>Edge:</b> Inside an established ETH uptrend, short oversold dips are mostly stop-runs and short-term profit-taking, not a change of trend, so buying them in the trend&#39;s direction catches the resumption.</p><p><b>Who loses:</b> Short-term traders who sell or get stopped out on noise pullbacks inside the uptrend, and late shorts who fade a trend that then resumes.</p>
+    
+    <p><b>Validator:</b> Gate 1 killed it on trade count: only 8 trades in the sample, far below the minimum of 30. The trend-pullback filters on ETH 4h almost never lined up. The few trades it made lost slightly: profit factor 0.918 and a -1.4% return.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;trend_len&#39;: 100, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 25.0} &rarr; <span class="mono">1.586</span></div>
+      <div class="small">plateau pick {&#39;trend_len&#39;: 100, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 20.0} &rarr; <span class="mono">1.125</span> (ratio 0.71)</div>
+      <div class="muted small">return -1.4% &middot; DD -8.1% &middot; Sharpe -0.08 &middot; 8 trades &middot; win 37.5%</div>
+      <div style="margin-top:8px"><div class="heatcap">trend_len &darr; &times; rsi_period &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>3</th><th>5</th><th>7</th></tr><tr><th>100</th><td style="--a:0.10" class="">1.03</td><td style="--a:0.43" class="">1.26</td><td style="--a:0.90" class="best sel">1.59</td></tr><tr><th>150</th><td style="--a:0.13" class="">1.05</td><td style="--a:0.16" class="">1.07</td><td style="--a:0.33" class="">1.19</td></tr><tr><th>200</th><td style="--a:0.18" class="">1.08</td><td style="--a:0.20" class="">1.10</td><td style="--a:0.26" class="">1.14</td></tr></table></div></div>
+      <ul class="reasons"><li>only 8 trades (&lt; 30)</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="avax downtrend rally short" data-symbol="AVAXUSDT" data-ord="6">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">AVAX downtrend rally short</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>AVAXUSDT &middot; 4h</span><span>trend_pullback</span><span>short_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>6438443b5539ef0c</code></p>
+    <p><b>Edge:</b> In AVAX&#39;s long downtrends, short overbought bounces are mostly short-covering and dip-buying that run out quickly, so selling them in the trend&#39;s direction catches the next leg down.</p><p><b>Who loses:</b> Dip buyers and bag-holders who buy relief rallies in a downtrending, unlock-heavy token, and get trapped when supply returns.</p>
+    
+    <p><b>Validator:</b> Gate 1 killed it on trade count: only 8 trades against a minimum of 30. The profit factor of 1.31 and +6.1% return look positive, but 8 trades can&#39;t tell an edge from noise. It was rightly stopped before any significance testing.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;trend_len&#39;: 100, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 25.0} &rarr; <span class="mono">1.417</span></div>
+      <div class="small">plateau pick {&#39;trend_len&#39;: 100, &#39;rsi_period&#39;: 7, &#39;pullback&#39;: 20.0} &rarr; <span class="mono">1.275</span> (ratio 0.90)</div>
+      <div class="muted small">return 6.1% &middot; DD -10.3% &middot; Sharpe 0.24 &middot; 8 trades &middot; win 37.5%</div>
+      <div style="margin-top:8px"><div class="heatcap">trend_len &darr; &times; rsi_period &rarr; · max over other params &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>3</th><th>5</th><th>7</th></tr><tr><th>100</th><td style="--a:0.25" class="">1.07</td><td style="--a:0.38" class="">1.14</td><td style="--a:0.90" class="best sel">1.42</td></tr><tr><th>150</th><td style="--a:0.17" class="">1.03</td><td style="--a:0.41" class="">1.16</td><td style="--a:0.67" class="">1.29</td></tr><tr><th>200</th><td style="--a:0.10" class="">1.00</td><td style="--a:0.36" class="">1.13</td><td style="--a:0.43" class="">1.17</td></tr></table></div></div>
+      <ul class="reasons"><li>only 8 trades (&lt; 30)</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+<details class="strat" data-verdict="FAIL" data-gates="0" data-p2="9" data-name="doge daily breakout long" data-symbol="DOGEUSDT" data-ord="7">
+  <summary>
+    <span class="tag FAIL">FAIL</span>
+    <span class="sname">DOGE daily breakout long</span>
+    <span class="pips sright" title="gates 1-4"><i class="pip no"></i><i class="pip none"></i><i class="pip none"></i><i class="pip none"></i></span>
+    <span class="smeta"><span>DOGEUSDT &middot; 1d</span><span>donchian_breakout</span><span>long_only</span>
+      
+      </span>
+  </summary>
+  <div class="body">
+    <p class="muted small">id <code>28f061dde7b89928</code></p>
+    <p><b>Edge:</b> DOGE&#39;s big moves are retail mania waves driven by attention, and a new daily high starts a feedback loop of social attention and fresh buyers that lasts for days.</p><p><b>Who loses:</b> Shorts and early profit-takers who sell the first new high and then have to buy back higher, plus latecomers who supply the exit liquidity later.</p>
+    
+    <p><b>Validator:</b> Gate 1 killed it on trade count: only 17 trades on daily DOGE data against a minimum of 30. The +2,331% return comes from a handful of breakouts that caught DOGE&#39;s big rallies, and it came with a 57% drawdown. With so few trades, that result is too thin to trust.</p>
+    
+    <div class="gates">
+    
+    <div class="gate no">
+      <div class="gh"><b>1 &middot; In-sample</b><span class="tag FAIL">fail</span></div>
+      <div class="small">best {&#39;lookback&#39;: 20, &#39;exit_lookback&#39;: 5} &rarr; <span class="mono">1.318</span></div>
+      <div class="small">plateau pick {&#39;lookback&#39;: 20, &#39;exit_lookback&#39;: 5} &rarr; <span class="mono">1.233</span> (ratio 0.94)</div>
+      <div class="muted small">return 2330.6% &middot; DD -56.8% &middot; Sharpe 0.81 &middot; 17 trades &middot; win 52.9%</div>
+      <div style="margin-top:8px"><div class="heatcap">lookback &darr; &times; exit_lookback &rarr; &middot; <span class="key best">best</span> <span class="key sel">plateau pick</span></div><div class="heatwrap"><table class="heat"><tr><th></th><th>5</th><th>8</th><th>10</th><th>15</th></tr><tr><th>10</th><td style="--a:0.48" class="">1.18</td><td style="--a:0.26" class="">1.11</td><td class="na">-</td><td class="na">-</td></tr><tr><th>15</th><td style="--a:0.67" class="">1.24</td><td style="--a:0.41" class="">1.16</td><td style="--a:0.34" class="">1.14</td><td class="na">-</td></tr><tr><th>20</th><td style="--a:0.90" class="best sel">1.32</td><td style="--a:0.58" class="">1.21</td><td style="--a:0.39" class="">1.15</td><td style="--a:0.46" class="">1.17</td></tr><tr><th>30</th><td style="--a:0.64" class="">1.23</td><td style="--a:0.35" class="">1.14</td><td style="--a:0.17" class="">1.08</td><td style="--a:0.31" class="">1.13</td></tr><tr><th>40</th><td style="--a:0.54" class="">1.20</td><td style="--a:0.28" class="">1.12</td><td style="--a:0.10" class="">1.06</td><td style="--a:0.26" class="">1.11</td></tr></table></div></div>
+      <ul class="reasons"><li>only 17 trades (&lt; 30)</li></ul></div>
+    
+    
+    
+    </div>
+  </div>
+</details>
+
+</div>
+
+<h2>Model usage</h2>
+<div class="grid">
+  <div class="card"><h3>Tokens per model</h3><p class="cap">Summed over every night_end event in the research log. Claude-account usage; the dollar figure is API-equivalent, not a bill.</p><div class="usage" role="img" aria-label="token usage per model"><div class="urow"><div class="uname">claude-opus-5-5,claude-fable-5-2<small>3 role-runs · $0.72 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:0.03%" title="input: 12"></span><span class="useg cache_write" style="width:44.73%" title="cache write: 20,707"></span><span class="useg cache_read" style="width:41.43%" title="cache read: 19,181"></span><span class="useg output" style="width:13.82%" title="output: 6,398"></span></div><div class="unum">46.3k</div></div><div class="urow"><div class="uname">claude-sonnet-5-5<small>7 role-runs · $0.19 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:0.03%" title="input: 14"></span><span class="useg cache_write" style="width:73.76%" title="cache write: 34,149"></span><span class="useg cache_read" style="width:10.95%" title="cache read: 5,069"></span><span class="useg output" style="width:11.57%" title="output: 5,355"></span></div><div class="unum">44.6k</div></div><div class="urow"><div class="uname">claude-opus-5-5<small>3 role-runs · $0.21 api-equiv</small></div><div class="utrack"><span class="useg input" style="width:0.01%" title="input: 6"></span><span class="useg cache_write" style="width:33.68%" title="cache write: 15,593"></span><span class="useg cache_read" style="width:4.06%" title="cache read: 1,880"></span><span class="useg output" style="width:9.46%" title="output: 4,379"></span></div><div class="unum">21.9k</div></div><div class="legend"><span><i class="useg input"></i>input</span><span><i class="useg cache_write"></i>cache write</span><span><i class="useg cache_read"></i>cache read</span><span><i class="useg output"></i>output</span></div></div></div>
+  <div class="card"><h3>Tonight</h3><p class="cap">Per-role usage from the orchestrator.</p><div class="scroll"><table class="plain"><tr><th>Agent</th><th>Model</th><th>Tokens in</th><th>Tokens out</th><th>of which thinking</th><th>Time</th></tr><tr><td>research_lead</td><td>claude-opus-5-5,claude-fable-5-2</td><td>22,152</td><td>2,405</td><td>970</td><td>70.3s</td></tr><tr><td>idea_generator</td><td>claude-opus-5-5,claude-fable-5-2</td><td>24,098</td><td>4,001</td><td>1,012</td><td>70.4s</td></tr><tr><td>sweep_planner</td><td>claude-sonnet-5-5</td><td>7,899</td><td>1,844</td><td>665</td><td>12.0s</td></tr><tr><td>validator</td><td>claude-opus-5-5</td><td>7,292</td><td>1,810</td><td>525</td><td>20.0s</td></tr><tr><td>risk_officer</td><td>claude-sonnet-5-5</td><td>2,746</td><td>121</td><td>0</td><td>2.0s</td></tr><tr><td>brief_writer</td><td>claude-sonnet-5-5</td><td>8,675</td><td>695</td><td>0</td><td>5.2s</td></tr><tr><td>Total</td><td>6 calls</td><td>72,862</td><td>10,876</td><td>3,172</td><td>180s</td></tr></table><p class="muted small">API list-price equivalent: $0.98 (not billed on a subscription; a rough gauge of how much of your usage limit the night took). By model (includes advisor calls): claude-fable-5-2: 25,750 in / 6,843 out over 2 call(s), $0.48; claude-opus-5-5: 53,542 in / 8,216 out over 3 call(s), $0.40; claude-sonnet-5-5: 19,320 in / 2,660 out over 3 call(s), $0.10.</p></div></div>
+</div>
+
+<h2>Out-of-sample usage</h2>
+<p class="muted small">How many ideas have looked at each walk-forward span. The higher the count, the less "unseen" that data is.</p>
+<div class="card scroll"><table class="plain"><tr><th>Span (symbol : interval : start)</th><th>Looks</th></tr>
+<tr><td class="mono">DOGEUSDT:1h:1720602000000</td><td class="mono">1</td></tr></table></div>
+
+<footer>Paper only. No orders are ever sent. Live prices are read-only public data from Binance USD-M futures and may be delayed or blocked by your network.</footer>
+</main>
+<script type="application/json" id="live-data">{"accounts": [], "symbols": ["AVAXUSDT", "BTCUSDT", "DOGEUSDT", "ETHUSDT", "SOLUSDT", "ZECUSDT"], "tonight": ["AVAXUSDT", "BTCUSDT", "DOGEUSDT", "ETHUSDT", "SOLUSDT", "ZECUSDT"]}</script>
+<script>window.__LIVE__ = true;</script>
+<script>(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("dash-theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+  var tb = $("#theme");
+  if (tb) tb.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") ||
+      (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var nxt = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nxt);
+    try { localStorage.setItem("dash-theme", nxt); } catch (e) {}
+  });
+
+  /* ---------- strategy filter / sort / expand ---------- */
+  var list = $("#strats"), filter = "ALL";
+  var VORD = { PASS: 0, PASS_QUICK: 1, HELD: 2, FAIL: 3, REJECTED: 4 };
+  function applyFilter() {
+    $$("details.strat", list).forEach(function (d) {
+      d.classList.toggle("hidden", filter !== "ALL" && d.dataset.verdict !== filter);
+    });
+  }
+  function applySort() {
+    var k = $("#sort").value, ds = $$("details.strat", list);
+    ds.sort(function (a, b) {
+      var c = 0;
+      if (k === "verdict") c = VORD[a.dataset.verdict] - VORD[b.dataset.verdict] || b.dataset.gates - a.dataset.gates;
+      else if (k === "gates") c = b.dataset.gates - a.dataset.gates;
+      else if (k === "p2") c = a.dataset.p2 - b.dataset.p2;
+      else c = a.dataset[k] < b.dataset[k] ? -1 : a.dataset[k] > b.dataset[k] ? 1 : 0;
+      return c || a.dataset.ord - b.dataset.ord;
+    });
+    ds.forEach(function (d) { list.appendChild(d); });
+  }
+  if (list) {
+    $$("#toolbar .chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        filter = b.dataset.filter;
+        $$("#toolbar .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        applyFilter();
+      });
+    });
+    $("#sort").addEventListener("change", applySort);
+    var open = false;
+    $("#toggle-all").addEventListener("click", function () {
+      open = !open;
+      $$("details.strat", list).forEach(function (d) { d.open = open; });
+      this.textContent = open ? "Collapse all" : "Expand all";
+    });
+    applySort();
+  }
+
+  /* ---------- live prices ---------- */
+  if (window.__LIVE__ === false) return;
+  var data;
+  try { data = JSON.parse($("#live-data").textContent); } catch (e) { return; }
+  var syms = data.symbols || [];
+  if (!syms.length) return;
+
+  var REST = "https://fapi.binance.com", WS = "wss://fstream.binance.com/stream?streams=";
+  var dot = $("#conn-dot"), ctext = $("#conn-text"), upd = $("#last-upd");
+  var st = {};
+  var mode = "connecting", ws = null, backoff = 1000, lastMsg = 0, pollTimer = null, dirty = false, failing = false;
+  syms.forEach(function (s) { st[s] = { price: null, pct: null, closes: [], dir: 0 }; });
+
+  function setStatus(m, text) {
+    mode = m;
+    dot.className = "dot " + (m === "live" ? "live" : m === "poll" ? "poll" : m === "off" ? "off" : "");
+    ctext.textContent = text;
+  }
+  function stamp() { upd.textContent = new Date().toLocaleTimeString([], { hour12: false }); }
+  function fmtPx(p) {
+    if (p == null) return "-";
+    var d = p >= 1000 ? 2 : p >= 10 ? 3 : p >= 1 ? 4 : 5;
+    return p.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function fmtUsd(x) { return (x >= 0 ? "+" : "-") + Math.abs(x).toFixed(2); }
+
+  function spark(el, closes) {
+    if (!el || closes.length < 2) return;
+    var lo = Math.min.apply(null, closes), hi = Math.max.apply(null, closes);
+    if (hi === lo) hi = lo + 1e-9;
+    var pts = closes.map(function (v, i) {
+      return (1 + i / (closes.length - 1) * 158).toFixed(1) + "," + (32 - (v - lo) / (hi - lo) * 30).toFixed(1);
+    }).join(" ");
+    var pl = el.querySelector("polyline");
+    pl.setAttribute("points", pts);
+    pl.style.stroke = closes[closes.length - 1] >= closes[0] ? "var(--pass)" : "var(--fail)";
+  }
+
+  function render() {
+    dirty = false;
+    syms.forEach(function (s) {
+      var o = st[s], card = $('.tick[data-sym="' + s + '"]');
+      if (card && o.price != null) {
+        $('[data-f="px"]', card).textContent = fmtPx(o.price);
+        var c = $('[data-f="chg"]', card);
+        if (o.pct != null) {
+          c.textContent = "24h " + (o.pct >= 0 ? "+" : "") + o.pct.toFixed(2) + "%";
+          c.style.color = o.pct >= 0 ? "var(--pass)" : "var(--fail)";
+        }
+        if (o.dir) {
+          card.classList.remove("up", "down"); void card.offsetWidth;
+          card.classList.add(o.dir > 0 ? "up" : "down"); o.dir = 0;
+        }
+        if (o.closes.length) {
+          var cl = o.closes.slice(); cl[cl.length - 1] = o.price; spark($("svg", card), cl);
+        }
+      }
+    });
+    $$("#paper-table tr[data-key]").forEach(function (tr) {
+      var a = (data.accounts || []).filter(function (x) { return x.key === tr.dataset.key; })[0];
+      var o = a && st[a.symbol];
+      if (!a || !o || o.price == null) return;
+      $('[data-f="px"]', tr).textContent = fmtPx(o.price);
+      var un = $('[data-f="unreal"]', tr), eq = $('[data-f="esteq"]', tr);
+      if (!a.position || a.status !== "active") {
+        un.textContent = "flat"; un.style.color = ""; eq.textContent = a.equity.toFixed(2); return;
+      }
+      var ref = a.ref || a.fill_price;
+      if (!ref) { un.textContent = "n/a"; return; }
+      var pnlPct = a.position * a.leverage * (o.price / ref - 1);
+      var usd = a.equity * pnlPct;
+      un.textContent = fmtUsd(usd) + " (" + (pnlPct >= 0 ? "+" : "") + (pnlPct * 100).toFixed(2) + "%)";
+      un.style.color = usd >= 0 ? "var(--pass)" : "var(--fail)";
+      eq.textContent = (a.equity + usd).toFixed(2);
+      un.title = "estimate vs " + (a.ref ? "close of last processed bar " : "last fill price ") + fmtPx(ref);
+    });
+    stamp();
+  }
+  function schedule() { if (!dirty) { dirty = true; setTimeout(render, 400); } }
+
+  function setPrice(s, p, pct) {
+    var o = st[s]; if (!o || !isFinite(p)) return;
+    if (o.price != null && p !== o.price) o.dir = p > o.price ? 1 : -1;
+    o.price = p; if (pct != null && isFinite(pct)) o.pct = pct;
+    schedule();
+  }
+
+  function getJSON(u) {
+    return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function restTickers() {
+    return Promise.all(syms.map(function (s) {
+      return getJSON(REST + "/fapi/v1/ticker/24hr?symbol=" + s).then(function (j) {
+        setPrice(s, parseFloat(j.lastPrice), parseFloat(j.priceChangePercent));
+      });
+    }));
+  }
+  function restSparks() {
+    return Promise.all(syms.map(function (s) {
+      return getJSON(REST + "/fapi/v1/klines?symbol=" + s + "&interval=15m&limit=96").then(function (k) {
+        st[s].closes = k.map(function (x) { return parseFloat(x[4]); }); schedule();
+      });
+    })).catch(function () {});
+  }
+  function restRefs() {
+    (data.accounts || []).forEach(function (a) {
+      if (!a.position || !a.last_bar_t || !a.interval) return;
+      getJSON(REST + "/fapi/v1/klines?symbol=" + a.symbol + "&interval=" + a.interval + "&startTime=" + a.last_bar_t + "&limit=1")
+        .then(function (k) { if (k[0] && +k[0][0] === +a.last_bar_t) { a.ref = parseFloat(k[0][4]); schedule(); } })
+        .catch(function () {});
+    });
+  }
+
+  function startPolling() {
+    if (pollTimer) return;
+    var tick = function () {
+      if (mode === "live" && Date.now() - lastMsg < 10000) return;   // websocket is feeding us
+      restTickers().then(function () { if (mode !== "live") setStatus("poll", "live (REST polling, 5s)"); })
+        .catch(function () { if (mode !== "live") setStatus("off", "offline, retrying"); });
+    };
+    pollTimer = setInterval(tick, 5000);
+  }
+
+  function connect() {
+    var url = WS + syms.map(function (s) { return s.toLowerCase() + "@miniTicker"; }).join("/");
+    try { ws = new WebSocket(url); } catch (e) { fail(); return; }
+    var opened = false;
+    setTimeout(function () { if (!opened) { try { ws.close(); } catch (e) {} } }, 8000);   // hung handshake
+    ws.onopen = function () { opened = true; backoff = 1000; lastMsg = Date.now(); };
+    ws.onmessage = function (ev) {
+      lastMsg = Date.now();
+      if (mode !== "live") setStatus("live", "live (websocket)");
+      try {
+        var d = JSON.parse(ev.data).data;
+        if (d && d.s) {
+          var o = parseFloat(d.o), c = parseFloat(d.c);
+          setPrice(d.s, c, o ? (c - o) / o * 100 : null);
+        }
+      } catch (e) {}
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    ws.onclose = fail;
+  }
+  function fail() {
+    if (failing) return; failing = true;
+    if (mode === "live") setStatus("poll", "websocket dropped, polling REST");
+    setTimeout(function () { failing = false; connect(); }, backoff);
+    backoff = Math.min(backoff * 2, 30000);
+  }
+  setInterval(function () {
+    if (mode === "live" && Date.now() - lastMsg > 20000) { try { ws.close(); } catch (e) {} }
+  }, 5000);
+  setInterval(restSparks, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { restTickers().catch(function () {}); } });
+
+  setStatus("connecting", "connecting...");
+  restTickers().then(function () { if (mode === "connecting") setStatus("poll", "live (REST polling, 5s)"); render(); })
+    .catch(function () { setStatus("off", "REST blocked, trying websocket"); });
+  restSparks(); restRefs();
+  startPolling();
+  connect();
+})();
+</script>
+</body></html>
